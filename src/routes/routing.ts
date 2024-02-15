@@ -1,0 +1,16 @@
+const PATH_PREFIX = process.env.REACT_APP_PATH_PREFIX;
+
+export const Routing = {
+  Login: `${PATH_PREFIX}/login`,
+  ForgotPassword: `${PATH_PREFIX}/forgot-password`,
+
+  Dashboard: `${PATH_PREFIX}/dashboard`,
+  Employee: `${PATH_PREFIX}/employee`,
+  Orders: `${PATH_PREFIX}/orders`,
+  Shop: `${PATH_PREFIX}/shop`,
+  Route: `${PATH_PREFIX}/route`,
+  Product: `${PATH_PREFIX}/product`,
+  Company: `${PATH_PREFIX}/company`,
+  SubCategory: `${PATH_PREFIX}/sub-category`,
+  Category: `${PATH_PREFIX}/category`,
+};

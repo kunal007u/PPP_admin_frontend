@@ -1,0 +1,140 @@
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.otp-field {
+  font-size: 2rem !important;
+  line-height: 1.2em !important;
+  text-align: center !important;
+  width: 40px !important;
+  border: none;
+  height: 40px;
+  margin-bottom: 10px;
+  color: #3e3e3e;
+  padding: 4px 0 5px;
+  border: 1px solid #165496;
+  border-radius: 10px;
+  background-color: transparent;
+}
+
+.otp-field:focus {
+  border: 1px solid #165496;
+  outline: none;
+}
+
+.otp-container {
+  /* margin: 10px; */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.input-field-upload {
+  text-align: center;
+  border: 1px solid #b1b1b1;
+  border-radius: 10px;
+  padding: 20px 0px;
+  overflow: hidden;
+}
+
+.input-field-upload:hover {
+  border-color: #AA1111;
+}
+
+.upload-lable {
+  width: 100%;
+  font-weight: 500;
+  display: flex;
+  justify-content: center;
+}
+
+.file-upload-icon {
+  width: 100%;
+  margin: 0 auto;
+  padding: 10px 0px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 10px;
+  color: #a3a3a3;
+}
+
+.file-upload-icon svg {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  color: #AA1111;
+}
+
+.form-upload-img {
+  width: 150px;
+  height: 150px;
+  overflow: hidden !important;
+}
+
+.form-upload-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.error-red-border {
+  border-color: #d32f2f !important;
+}
+
+.form-upload-pdf {
+  width: 250px;
+  height: 300px;
+  overflow: hidden !important;
+}
+
+.form-upload-pdf,
+.form-upload-img {
+  position: relative;
+}
+
+.form-upload-pdf::before,
+.form-upload-img::before {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 9999;
+  transition: all 0.3s linear;
+  backdrop-filter: blur(2px);
+}
+
+.form-upload-pdf:hover::before,
+.form-upload-img:hover::before {
+  top: 0;
+}
+
+.form-upload-pdf .form-upload-pdf-icon,
+.form-upload-img .form-upload-pdf-icon{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  opacity: 0;
+  transition: all 0.4s linear;
+}
+
+.form-upload-pdf:hover .form-upload-pdf-icon,
+.form-upload-img:hover .form-upload-pdf-icon {
+  transition: all 0.4s linear;
+  opacity: 1;
+}
