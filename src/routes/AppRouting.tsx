@@ -6,12 +6,14 @@ import ProtectedRoute from "./ProtectedRoute";
 
 const PublicLayout = lazy(() => import("../layout/PublicLayout"));
 const MainLayout = lazy(() => import("../layout/MainLayout"));
+const NotFound = lazy(() => import("../layout/NotFound"));
 
 const Login = lazy(() => import("../pages/Account/Login"));
 const ForgotPassword = lazy(() => import("../pages/Account/ForgotPassword"));
 
 const Dashboard = lazy(() => import("../pages/Dashboard/Dashboard"));
 const Employee = lazy(() => import("../pages/Employee/Employee"));
+const EmployeeDetail = lazy(() => import("../pages/Employee/EmployeeDetail"));
 const Orders = lazy(() => import("../pages/Orders/Orders"));
 const Shop = lazy(() => import("../pages/Shop/Shop"));
 const Route = lazy(() => import("../pages/Route/Route"));
@@ -39,12 +41,20 @@ const routes = createBrowserRouter([
     element: (<PublicLayout><ForgotPassword /></PublicLayout>),
   },
   {
+    path: Routing.NotFound,
+    element: (<PublicLayout><NotFound /></PublicLayout>),
+  },
+  {
     path: Routing.Dashboard,
     element: <MainLayout>{privateRoute(Dashboard)}</MainLayout>,
   },
   {
     path: Routing.Employee,
     element: <MainLayout>{privateRoute(Employee)}</MainLayout>,
+  },
+  {
+    path: Routing.EmployeeDetail,
+    element: <MainLayout>{privateRoute(EmployeeDetail)}</MainLayout>,
   },
   {
     path: Routing.Orders,

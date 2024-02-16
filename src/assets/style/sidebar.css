@@ -1,0 +1,177 @@
+.sidebar-logo1 {
+    background-color: white;
+    height: 60px;
+    width: 60px;
+    border-radius: 50%;
+    display: flex;
+    padding: 5px;
+}
+
+.sidebar-logo2 {
+    width: 130px;
+    display: flex;
+}
+
+.sidebar::-webkit-scrollbar {
+    width: 0 !important;
+}
+
+.main-navigation::-webkit-scrollbar {
+    width: 0 !important;
+}
+
+.main-navigation {
+    padding: 0 10px;
+    height: calc(100vh - 122px);
+    overflow: scroll;
+}
+
+.nav-link {
+    display: block;
+    padding: 0;
+    width: 100%;
+}
+
+.nav-item {
+    width: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    font-size: 15px;
+    line-height: 19px;
+    padding: 12px 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+    gap: 20px;
+    text-decoration: none;
+    overflow: hidden;
+    color: #ffffff;
+}
+
+.nav-item img {
+    width: 22px;
+    height: 22px;
+    filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(7389%) hue-rotate(112deg) brightness(113%) contrast(100%);
+}
+
+.nav-item>span {
+    display: inline-block;
+    margin-right: 8px;
+    font-weight: 500;
+    font-size: 18px;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background-color: white;
+    color: #000000;
+}
+
+.nav-item:hover img,
+.nav-item.active img,
+.main-navigation li.open>.nav-item img {
+    filter: brightness(0) saturate(100%) invert(20%) sepia(77%) saturate(1778%) hue-rotate(194deg) brightness(96%) contrast(85%);
+}
+
+/* .main-navigation li>.nav-item .dropdown-arrow {
+    width: 4px;
+    height: 3px;
+    display: inline-block;
+    position: relative;
+    bottom: 3px;
+    transition: 0.45s ease;
+    margin-top: 2px;
+    text-align: left;
+    transform: rotate(45deg);
+    margin-left: auto;
+} */
+
+/* .main-navigation li>.nav-item .dropdown-arrow:before,
+.main-navigation li>.nav-item .dropdown-arrow:after {
+    position: absolute;
+    content: "";
+    display: inline-block;
+    width: 9px;
+    height: 2px;
+    background-color: #ffffff;
+    transition: transform 0.45s ease;
+    border-radius: 2px;
+} */
+
+/* .main-navigation li.open>.nav-item .dropdown-arrow:before,
+.main-navigation li.open>.nav-item .dropdown-arrow:after,
+.main-navigation li>.nav-item:hover .dropdown-arrow:before,
+.main-navigation li>.nav-item:hover .dropdown-arrow:after,
+.main-navigation li>.nav-item.active .dropdown-arrow:before,
+.main-navigation li>.nav-item.active .dropdown-arrow:after {
+    background-color: #000000;
+} */
+
+/* .main-navigation li>.nav-item .dropdown-arrow:after {
+    position: absolute;
+    transform: rotate(90deg);
+    top: -4px;
+    left: 4px;
+} */
+
+/* .main-navigation li.open>.nav-item .dropdown-arrow:before {
+    transform: rotate(-90deg);
+} */
+
+/* .main-navigation li.open>.nav-item .dropdown-arrow:after {
+    transform: rotate(180deg);
+} */
+
+/* .sidebar .main-navigation li.open {
+    background-color: #ffffff;
+    border-radius: 10px;
+} */
+
+/* .main-navigation li .nested-menu {
+    padding: 0 5px;
+} */
+
+/* .main-navigation li .child-menu-nav-item .nav-icon img {
+    filter: brightness(100) saturate(100%) invert(99%) sepia(99%) saturate(14%) hue-rotate(64deg) brightness(105%) contrast(102%);
+} */
+
+/* .main-navigation li .child-menu-nav-item:hover .nav-icon img,
+.main-navigation li .child-menu-nav-item.active .nav-icon img {
+    filter: none;
+} */
+
+/* .main-navigation li.open>.nav-item {
+    margin: 0;
+} */
+
+/* .main-navigation .child-menu-nav-item .nav-icon {
+    width: 20px;
+} */
+
+/* .main-navigation li .child-menu-nav-item {
+    min-height: 40px;
+    border-radius: 10px;
+    padding: 10px 10px 10px 20px;
+    margin: 5px 0;
+} */
+
+/* .main-navigation li.open .child-menu-nav-item span,
+.main-navigation li.open .nav-item span {
+    color: #000000;
+} */
+
+/* .main-navigation li.open>.child-menu-nav-item {
+    padding: 12px 12px 0;
+    margin-bottom: 0;
+} */
+
+/* .main-navigation li.open .child-menu-nav-item:hover,
+.main-navigation li.open .child-menu-nav-item.active {
+    background-color: #aa1111;
+} */
+
+/* .main-navigation li.open .child-menu-nav-item:hover span,
+.main-navigation li.open .child-menu-nav-item.active span {
+    color: white !important;
+} */

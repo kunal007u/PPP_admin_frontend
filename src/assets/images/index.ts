@@ -5,4 +5,6 @@ export default {
     IcCloseWhite: require('./ic-close-white.svg').default,
     IcDashboard: require('./Dashboard.svg').default,
     IcLoginBg: require('./Login-Bg.jpeg'),
+    IcLogo: require('./ppp_logo.svg').default,
+    IcLogoName: require('./purna_paper_product.svg').default,
 };

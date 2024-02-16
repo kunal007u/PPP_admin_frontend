@@ -1,0 +1,10 @@
+.header {
+  width: 100%;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px;
+
+  box-shadow: 2px 0px 10px rgba(0, 0, 0, 0.103);
+}

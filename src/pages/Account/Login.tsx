@@ -69,8 +69,7 @@ const Login: React.FC = () => {
             .readPermission()
             .then((response) => {
                 if (response?.data?.status) {
-                    console.log("🚀 ~ .then ~ response?.data?.data:", response?.data?.data)
-                    // dispatch(updatePermission(response?.data?.data));
+                    dispatch(updatePermission(response?.data?.data));
                 }
             })
             .catch((error: Error) => toast.error(error?.message));

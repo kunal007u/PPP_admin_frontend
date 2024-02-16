@@ -2,7 +2,7 @@ import { IApplicationState } from "../store/state/app-state";
 import CryptoJS from "crypto-js";
 
 export const loadStorage = (): IApplicationState => {
-  const decryptedStore = localStorage.getItem("vendor-admin-state");
+  const decryptedStore = localStorage.getItem("ppp-admin-state");
   try {
     if (decryptedStore === null) {
       return undefined;
@@ -23,7 +23,7 @@ export const saveStorage = (state: IApplicationState) => {
   try {
     const serializedState = JSON.stringify(state);
     return localStorage.setItem(
-      "vendor-admin-state",
+      "ppp-admin-state",
       CryptoJS.AES.encrypt(
         CryptoJS.enc.Utf8.parse(serializedState),
         process.env.REACT_APP_CIPHER

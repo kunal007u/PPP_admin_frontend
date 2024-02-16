@@ -8,6 +8,8 @@ import { camelizeKeys, getBaseURL } from "../utils/commonFunctions";
 import store from "../store/store";
 import { showLoader } from "../store/slices/generalSlice";
 import { adminLogout } from "../store/slices/authSlice";
+import { Navigate } from "react-router-dom";
+import { Routing } from "../routes/routing";
 
 interface AxiosErrors {
     message?: string,
@@ -75,7 +77,7 @@ axios.interceptors.response.use(
         if (!response?.data?.status) {
             toast.error(response?.data?.message);
         }
-        return camelizeKeys(response);
+        return response;
     },
     (error: AxiosErrors) => {
         hideLoader();
@@ -100,8 +102,7 @@ axios.interceptors.response.use(
                 return;
             case HttpStatusCode.NotFound:
                 toast.error(error?.response?.data?.message);
-                store.dispatch(adminLogout());
-                return;
+                return ;
         }
 
         return Promise.reject(messages.SomethingWentWrong);

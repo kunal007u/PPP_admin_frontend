@@ -6,4 +6,6 @@ export default {
     NetworkError: 'Network Error',
     AccessDenied: 'Access Denied',
     NoRecordsFound: 'No records found.',
+    EmployeeDeleteMsg: 'Are you sure you want to delete this employee?',
+    EmployeeActiveDeActiveMsg: "Are you sure you want Active/Deactive the employee!!",
 };

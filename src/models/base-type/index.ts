@@ -33,15 +33,14 @@ export interface IOrder {
 }
 
 export interface SearchResult<T> {
-    rows: T[];
+    results: T[];
     count: number;
-    totalAmount?: number;
+    total: number;
 }
 
 export interface Pagination {
     sort?: ORDER_BY_TYPE;
-    sortBy?: string;
+    sort_by?: string;
     limit: number;
     page: number;
-    offset: number;
 }

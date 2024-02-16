@@ -1,6 +1,6 @@
 export interface IRoutesModel {
     id: number;
-    name: string;
+    route_name: string;
     priority: number;
     childRoute?: IRoutesModel[];
 }

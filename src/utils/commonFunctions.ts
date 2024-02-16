@@ -40,11 +40,11 @@ export const handlePageDetailChange = (action: any, value: any, pageDetails: Pag
 
   switch (action) {
     case PageActions.OrderDetailChange: {
-      const isAsc = pageDetail.sortBy === value && pageDetail.sort === ORDER_BY_ASC;
+      const isAsc = pageDetail.sort_by === value && pageDetail.sort === ORDER_BY_ASC;
       pageDetail = {
         ...pageDetail,
         sort: isAsc ? ORDER_BY_DESC : ORDER_BY_ASC,
-        sortBy: value,
+        sort_by: value,
       };
       break;
     }
@@ -52,7 +52,7 @@ export const handlePageDetailChange = (action: any, value: any, pageDetails: Pag
       pageDetail = {
         ...pageDetail,
         page: value,
-        offset: (value - 1) * pageDetail?.limit,
+        // offset: (value - 1) * pageDetail?.limit,
       };
       break;
     }
@@ -61,7 +61,7 @@ export const handlePageDetailChange = (action: any, value: any, pageDetails: Pag
         ...pageDetail,
         page: Digits.One,
         limit: value,
-        offset: Digits.Zero,
+        // offset: Digits.Zero,
       };
       break;
     }

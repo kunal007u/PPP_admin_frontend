@@ -1,0 +1,195 @@
+import React from 'react';
+import { toast } from 'react-toastify';
+import { Field, Formik } from 'formik';
+import { Button, DialogActions, DialogContent, Grid } from '@mui/material';
+import { IEmployeesModel } from '../../models/employee';
+import { FormikDatePicker, FormikInput, FormikSelect } from '../../shared/formik-fields';
+import designationService from '../../services/designation-service';
+import { PAGINATION } from '../../shared/constants/pagination';
+import { IDesignationModel } from '../../models/designation';
+import { DateToLocalDateString } from '../../utils/dateFormat';
+import employeeService from '../../services/employee-service';
+
+interface EmployeeFormProps {
+    employee: IEmployeesModel;
+    onEmployeeAdd?: () => void;
+    handleDialogClose: () => void;
+}
+
+const EmployeeForm: React.FC<EmployeeFormProps> = ({ employee, onEmployeeAdd, handleDialogClose }) => {
+    const initialState: IEmployeesModel = {
+        id: null,
+        name: '',
+        address: '',
+        phone: '',
+        aadhar_card_number: '',
+        pan_card_number: '',
+        joining_date: '',
+        salary: '',
+        photo: '',
+        designation: {
+            id: null,
+        },
+    };
+
+    const employeeObj = { designation_id: employee?.designation?.id || '', ...employee }
+
+    const getData = () => employeeObj || initialState;
+
+    const [designations, setDesignations] = React.useState([]);
+
+    React.useEffect(() => {
+        (async function fetchDesignations() {
+            getDesignations();
+        })();
+        return () => {
+            setDesignations([]);
+        };
+    }, []);
+
+    const getDesignations = async () => {
+        await designationService
+            .getAllDesignations('', PAGINATION)
+            .then((response) => {
+                const { status } = response?.data;
+                if (status) {
+                    const responseData = response?.data?.data?.results;
+                    setDesignations(responseData);
+                } else {
+                    setDesignations([]);
+                }
+            })
+            .catch((error: Error) => toast.error(error?.message));
+    };
+
+    const handleSubmit = async (value: IEmployeesModel) => {
+        console.log("🚀 ~ handleSubmit ~ value:", value)
+        const submitObj = { designation: value?.designation_id, ...value, phone: `+91${value?.phone}` }
+        await employeeService
+            .createEmployee(submitObj)
+            .then((response) => {
+                const { status, message } = response?.data;
+                if (status) {
+                    onEmployeeAdd();
+                    toast.success(message);
+                }
+            })
+            .catch((error: Error) => toast.error(error?.message));
+    };
+
+    return (
+        <Formik
+            initialValues={getData()}
+            onSubmit={handleSubmit}
+            // validationSchema={EmployeeValidationSchema}
+            enableReinitialize={true}
+            validateOnBlur={false}
+            validateOnChange={true}
+        >
+            {(props) => {
+                const { values, setFieldValue, handleSubmit } = props;
+                return (
+                    <form onSubmit={handleSubmit} noValidate>
+                        <DialogContent>
+                            <Grid container spacing={3}>
+                                <Grid item xs={12}>
+                                    <label>Name</label>
+                                    <Field
+                                        placeholder="Name"
+                                        name="name"
+                                        value={values?.name}
+                                        onChange={(event) => setFieldValue("name", event?.target?.value)}
+                                        component={FormikInput}
+                                    />
+                                </Grid>
+                                <Grid item xs={12}>
+                                    <label>Phone</label>
+                                    <Field
+                                        placeholder="Phone"
+                                        name="phone"
+                                        value={values?.phone}
+                                        onChange={(event) => setFieldValue("phone", event?.target?.value)}
+                                        component={FormikInput}
+                                    />
+                                </Grid>
+                                <Grid item xs={12}>
+                                    <label>Address</label>
+                                    <Field
+                                        placeholder="Address"
+                                        name="address"
+                                        value={values?.address}
+                                        onChange={(event) => setFieldValue("address", event?.target?.value)}
+                                        component={FormikInput}
+                                    />
+                                </Grid>
+                                <Grid item xs={12}>
+                                    <label>Aadhar Card Number</label>
+                                    <Field
+                                        placeholder="Aadhar Card Number"
+                                        name="aadhar_card_number"
+                                        type='number'
+                                        value={values?.aadhar_card_number}
+                                        onChange={(event) => setFieldValue("aadhar_card_number", event?.target?.value)}
+                                        component={FormikInput}
+                                    />
+                                </Grid>
+                                <Grid item xs={12}>
+                                    <label>Pan Card Number</label>
+                                    <Field
+                                        placeholder="Pan Card Number"
+                                        name="pan_card_number"
+                                        value={values?.pan_card_number}
+                                        onChange={(event) => setFieldValue("pan_card_number", event?.target?.value)}
+                                        component={FormikInput}
+                                    />
+                                </Grid>
+                                <Grid item xs={12}>
+                                    <label>Joining Date</label>
+                                    <Field
+                                        placeholder="Joining Date"
+                                        name="joining_date"
+                                        value={values?.joining_date}
+                                        onChange={(value) => setFieldValue("joining_date", DateToLocalDateString(value))}
+                                        component={FormikDatePicker}
+                                    />
+                                </Grid>
+                                <Grid item xs={12}>
+                                    <label>Salary</label>
+                                    <Field
+                                        placeholder="Salary"
+                                        name="salary"
+                                        type='number'
+                                        value={values?.salary}
+                                        onChange={(event) => setFieldValue("salary", event?.target?.value)}
+                                        component={FormikInput}
+                                    />
+                                </Grid>
+                                <Grid item xs={12}>
+                                    <label>Select Category</label>
+                                    <Field
+                                        placeholder="Select Designation"
+                                        name="designation_id"
+                                        value={values?.designation_id}
+                                        options={designations?.map((designation: IDesignationModel) => ({
+                                            title: designation?.designation_name,
+                                            value: designation?.id,
+                                        }))}
+                                        onChange={(event) => setFieldValue('designation_id', event?.target?.value)}
+                                        component={FormikSelect}
+                                    />
+                                </Grid>
+                            </Grid>
+                        </DialogContent>
+                        <DialogActions>
+                            <Button variant="contained" type="submit" className='w-full'>
+                                {employee?.id ? 'Update' : 'Add'}
+                            </Button>
+                        </DialogActions>
+                    </form>
+                );
+            }}
+        </Formik>
+    )
+}
+
+export default EmployeeForm
