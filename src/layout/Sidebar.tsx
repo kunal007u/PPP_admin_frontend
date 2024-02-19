@@ -57,8 +57,8 @@ const Sidebar = () => {
 
   return (
     <aside className='h-[100vh] bg-[#165496]' >
-      <div className="flex p-5 gap-4">
-        <div className=" bg-white h-[60px] w-[60px] rounded-full flex p-1">
+      <div className="flex p-5 gap-4 w-full rounded-logo-container">
+        <div className="bg-white h-[60px] min-w-[60px] max-w-[60px] rounded-full flex p-1 ">
           <img src={images?.IcLogo} alt='Logo' />
         </div>
         <div className="w-[130px] flex">

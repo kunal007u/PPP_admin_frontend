@@ -27,6 +27,13 @@ function stringAvatar(name) {
 }
 
 export const toggleSidebar = () => {
+  let sidebar = document.getElementsByClassName('hide-sidebar');
+  if (sidebar.length > 0) {
+    document.body.classList.remove('hide-sidebar');
+  } else {
+    document.body.classList.add('hide-sidebar');
+
+  }
 
 };
 
@@ -77,20 +84,20 @@ const Header = () => {
     handleLogoutClick()
   }
   return (
-    <div className='header'>
+    <div className='header bg-white'>
       <IconButton
-        className="mr-1"
+        className="hover:bg-transparent"
         size="medium"
         edge="start"
         color="inherit"
         onClick={toggleSidebar}
       >
-        <Avatar variant="circular" sx={{ width: 30, height: 30 }}>
+        <Avatar className='side-menu' variant="circular" >
           <img src={images.IcHamburgDefault} />
         </Avatar>
       </IconButton>
       <IconButton
-        className={`ml-md-3 ml-2 p-0`}
+        className={``}
         size="medium"
         edge="start"
         color="inherit"

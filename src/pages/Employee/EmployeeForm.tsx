@@ -92,7 +92,7 @@ const EmployeeForm: React.FC<EmployeeFormProps> = ({ employee, onEmployeeAdd, ha
                     <form onSubmit={handleSubmit} noValidate>
                         <DialogContent>
                             <Grid container spacing={3}>
-                                <Grid item xs={12}>
+                                <Grid item xs={6}>
                                     <label>Name</label>
                                     <Field
                                         placeholder="Name"
@@ -102,7 +102,7 @@ const EmployeeForm: React.FC<EmployeeFormProps> = ({ employee, onEmployeeAdd, ha
                                         component={FormikInput}
                                     />
                                 </Grid>
-                                <Grid item xs={12}>
+                                <Grid item xs={6}>
                                     <label>Phone</label>
                                     <Field
                                         placeholder="Phone"
@@ -112,17 +112,7 @@ const EmployeeForm: React.FC<EmployeeFormProps> = ({ employee, onEmployeeAdd, ha
                                         component={FormikInput}
                                     />
                                 </Grid>
-                                <Grid item xs={12}>
-                                    <label>Address</label>
-                                    <Field
-                                        placeholder="Address"
-                                        name="address"
-                                        value={values?.address}
-                                        onChange={(event) => setFieldValue("address", event?.target?.value)}
-                                        component={FormikInput}
-                                    />
-                                </Grid>
-                                <Grid item xs={12}>
+                                <Grid item xs={6}>
                                     <label>Aadhar Card Number</label>
                                     <Field
                                         placeholder="Aadhar Card Number"
@@ -133,13 +123,23 @@ const EmployeeForm: React.FC<EmployeeFormProps> = ({ employee, onEmployeeAdd, ha
                                         component={FormikInput}
                                     />
                                 </Grid>
-                                <Grid item xs={12}>
+                                <Grid item xs={6}>
                                     <label>Pan Card Number</label>
                                     <Field
                                         placeholder="Pan Card Number"
                                         name="pan_card_number"
                                         value={values?.pan_card_number}
                                         onChange={(event) => setFieldValue("pan_card_number", event?.target?.value)}
+                                        component={FormikInput}
+                                    />
+                                </Grid>
+                                <Grid item xs={12}>
+                                    <label>Address</label>
+                                    <Field
+                                        placeholder="Address"
+                                        name="address"
+                                        value={values?.address}
+                                        onChange={(event) => setFieldValue("address", event?.target?.value)}
                                         component={FormikInput}
                                     />
                                 </Grid>
@@ -181,7 +181,7 @@ const EmployeeForm: React.FC<EmployeeFormProps> = ({ employee, onEmployeeAdd, ha
                             </Grid>
                         </DialogContent>
                         <DialogActions>
-                            <Button variant="contained" type="submit" className='w-full'>
+                            <Button variant="contained" type="submit" className='w-full outlinedBtn'>
                                 {employee?.id ? 'Update' : 'Add'}
                             </Button>
                         </DialogActions>

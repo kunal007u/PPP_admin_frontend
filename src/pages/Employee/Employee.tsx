@@ -192,16 +192,16 @@ const Employee: React.FC = () => {
 
   return (
     <section>
-      <div className='flex justify-between items-center w-full mb-5'>
+      <div className='flex justify-between items-center w-full mb-4'>
         <p className='text-2xl'>Employees</p>
         <div className='flex justify-between items-center gap-4'>
-          <Button variant="contained" color='primary' className='text-white' onClick={handleAddClick}>
+          <Button variant="contained" color='primary' className='text-white outlinedBtn' onClick={handleAddClick}>
             Add
           </Button>
         </div>
       </div>
 
-      <Box className="p-5 rounded-xl border-2 border-[#F1F1F1]">
+      <Box className="white-box p-5 rounded-xl bg-white">
 
         <Formik
           initialValues={initialState}
@@ -221,7 +221,7 @@ const Employee: React.FC = () => {
             const { values, setFieldValue, handleSubmit, resetForm } = props;
             return (
               <form onSubmit={handleSubmit} noValidate>
-                <Grid container spacing={3} className="mb-2">
+                <Grid container spacing={2} className="mb-4" >
                   <Grid item lg={3} md={5} sm={5} xs={12}>
                     <Field
                       placeholder="Search by Name"
@@ -266,7 +266,7 @@ const Employee: React.FC = () => {
         </Formik>
 
         <TableContainer className="mb-2">
-          <Table>
+          <Table className='main-table'>
             <TableHead>
               <TableRow>
                 {columns.map(
@@ -316,11 +316,11 @@ const Employee: React.FC = () => {
                 employees?.map((employee: IEmployeesModel, index: number) => (
                   <TableRow key={index} className="table-row" >
                     <TableCell>{!pageRef.current ? index + 1 : index + 1 + ((pageRef.current.page - 1) * pageRef.current.limit)}</TableCell>
-                    <TableCell>{employee?.name ?? ''}</TableCell>
+                    <TableCell className='capitalize'>{employee?.name ?? ''}</TableCell>
                     <TableCell>{employee?.phone ?? ''}</TableCell>
-                    <TableCell>{employee?.designation?.designation_name ?? ''}</TableCell>
+                    <TableCell className='capitalize'>{employee?.designation?.designation_name ?? ''}</TableCell>
                     <TableCell>{employee?.salary ?? ''}</TableCell>
-                    <TableCell className="text-center">
+                    <TableCell className="text-center w-[230px]">
                       <Switch
                         className='mr-2'
                         checked={employee?.is_active || false}
@@ -390,6 +390,14 @@ const Employee: React.FC = () => {
       </Box>
 
       <DialogForm
+        scroll='body'
+        maxWidth="sm"
+        paperProps={{
+          style:{
+            maxWidth:600,
+            width:600
+          }
+        }}
         title={`${employeeRef.current?.id ? 'Update' : 'Add'} Employee`}
         openDialog={openDialog}
         handleDialogClose={handleDialogClose}
