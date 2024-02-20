@@ -3,7 +3,7 @@ import { toast } from 'react-toastify';
 import { Field, Formik } from 'formik';
 import { Button, DialogActions, DialogContent, Grid } from '@mui/material';
 import { IEmployeesModel } from '../../models/employee';
-import { FormikDatePicker, FormikInput, FormikSelect } from '../../shared/formik-fields';
+import { CustomDropzoneInput, FormikDatePicker, FormikInput, FormikSelect } from '../../shared/formik-fields';
 import designationService from '../../services/designation-service';
 import { PAGINATION } from '../../shared/constants/pagination';
 import { IDesignationModel } from '../../models/designation';
@@ -17,6 +17,12 @@ interface EmployeeFormProps {
 }
 
 const EmployeeForm: React.FC<EmployeeFormProps> = ({ employee, onEmployeeAdd, handleDialogClose }) => {
+    const [preview, setPreview] = React.useState(null);
+
+    React.useEffect(() => {
+        if (employee?.id) setPreview(employee?.photo);
+    }, [employee]);
+
     const initialState: IEmployeesModel = {
         id: null,
         name: '',
@@ -32,7 +38,7 @@ const EmployeeForm: React.FC<EmployeeFormProps> = ({ employee, onEmployeeAdd, ha
         },
     };
 
-    const employeeObj = { designation_id: employee?.designation?.id || '', ...employee }
+    const employeeObj = { designation_id: employee?.designation?.id || 0, ...employee }
 
     const getData = () => employeeObj || initialState;
 
@@ -138,6 +144,9 @@ const EmployeeForm: React.FC<EmployeeFormProps> = ({ employee, onEmployeeAdd, ha
                                     <Field
                                         placeholder="Address"
                                         name="address"
+                                        multiline
+                                        maxRows={3}
+                                        minRows={3}
                                         value={values?.address}
                                         onChange={(event) => setFieldValue("address", event?.target?.value)}
                                         component={FormikInput}
@@ -146,7 +155,6 @@ const EmployeeForm: React.FC<EmployeeFormProps> = ({ employee, onEmployeeAdd, ha
                                 <Grid item xs={12}>
                                     <label>Joining Date</label>
                                     <Field
-                                        placeholder="Joining Date"
                                         name="joining_date"
                                         value={values?.joining_date}
                                         onChange={(value) => setFieldValue("joining_date", DateToLocalDateString(value))}
@@ -165,17 +173,32 @@ const EmployeeForm: React.FC<EmployeeFormProps> = ({ employee, onEmployeeAdd, ha
                                     />
                                 </Grid>
                                 <Grid item xs={12}>
-                                    <label>Select Category</label>
+                                    <label>Select Designation</label>
                                     <Field
                                         placeholder="Select Designation"
                                         name="designation_id"
                                         value={values?.designation_id}
+                                        defaultOption
                                         options={designations?.map((designation: IDesignationModel) => ({
                                             title: designation?.designation_name,
                                             value: designation?.id,
                                         }))}
                                         onChange={(event) => setFieldValue('designation_id', event?.target?.value)}
                                         component={FormikSelect}
+                                    />
+                                </Grid>
+                                <Grid item xs={12}>
+                                    <label>Image</label>
+                                    <Field
+                                        placeholder="Image"
+                                        name="image"
+                                        onChange={(files) => {
+                                            const file = files?.type === "application/pdf" ? files : URL.createObjectURL(files)
+                                            setPreview(file);
+                                            setFieldValue('image', file)
+                                        }}
+                                        preview={preview}
+                                        component={CustomDropzoneInput}
                                     />
                                 </Grid>
                             </Grid>

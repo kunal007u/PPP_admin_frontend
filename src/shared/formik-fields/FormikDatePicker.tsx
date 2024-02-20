@@ -72,6 +72,7 @@ const FormikDatePicker = ({
                             value={value ? getDateString(value) : ""}
                             className="date-picker-control"
                             inputProps={{ readOnly: true }}
+                            placeholder="DD MM, YYYY"
                             InputLabelProps={{
                                 shrink: !!value,
                             }}
@@ -85,6 +86,7 @@ const FormikDatePicker = ({
                                 error && (hasObject ? getError() : errors[fields?.name])
                             }
                             autoComplete="off"
+                            placeholder="DD MM, YYYY"
                             value={value}
                             className="date-picker-control"
                             InputLabelProps={{
