@@ -8,9 +8,9 @@ interface IMainLayoutProps {
 
 const MainLayout: React.FC<IMainLayoutProps> = ({ children }) => {
     return (
-        <div className="grid grid-cols-[250px_1fr] main-layout">
+        <div className="main-layout">
             <Sidebar />
-            <div className='px-5 py-2'>
+            <div className='right-side-component'>
                 <Header />
                 <main className='main-section mt-4'>
                     {children}

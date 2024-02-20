@@ -39,14 +39,19 @@ input[type="number"] {
 
 .input-field-upload {
   text-align: center;
-  border: 1px solid #b1b1b1;
+  border: 1px solid #165496;
   border-radius: 10px;
-  padding: 20px 0px;
+  padding: 30px 0px;
   overflow: hidden;
 }
 
+.input-field-upload.uploded {
+  padding: 15px 0px !important;
+  position: relative;
+}
+
 .input-field-upload:hover {
-  border-color: #AA1111;
+  border-color: #165496;
 }
 
 .upload-lable {
@@ -73,14 +78,17 @@ input[type="number"] {
   width: 50px;
   height: 50px;
   object-fit: contain;
-  color: #AA1111;
+  color: #ED008C;
 }
 
 .form-upload-img {
-  width: 150px;
-  height: 150px;
+  width: 100px;
+  height: 100px;
   overflow: hidden !important;
+  cursor: pointer;
 }
+
+
 
 .form-upload-img img {
   width: 100%;
@@ -98,12 +106,21 @@ input[type="number"] {
   overflow: hidden !important;
 }
 
-.form-upload-pdf,
+/* .form-upload-pdf,
 .form-upload-img {
   position: relative;
+} */
+
+.close-icon {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  width: 15px;
+  height: 15px;
 }
 
-.form-upload-pdf::before,
+
+/* .form-upload-pdf::before,
 .form-upload-img::before {
   content: "";
   position: absolute;
@@ -115,7 +132,7 @@ input[type="number"] {
   z-index: 9999;
   transition: all 0.3s linear;
   backdrop-filter: blur(2px);
-}
+} */
 
 .form-upload-pdf:hover::before,
 .form-upload-img:hover::before {
@@ -123,7 +140,7 @@ input[type="number"] {
 }
 
 .form-upload-pdf .form-upload-pdf-icon,
-.form-upload-img .form-upload-pdf-icon{
+.form-upload-img .form-upload-pdf-icon {
   position: absolute;
   top: 50%;
   left: 50%;

@@ -9,7 +9,6 @@ let portalTheme = createTheme({
         primary: {
             main: '#165496',
             dark: '#c45227',
-            light: '#de6031',
         },
         secondary: {
             main: '#ED008C',
