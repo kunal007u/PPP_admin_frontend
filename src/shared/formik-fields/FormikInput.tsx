@@ -1,6 +1,6 @@
 import React from 'react';
 import _ from 'lodash';
-import { FormControl, FormHelperText, InputLabel, OutlinedInput, StepLabel } from '@mui/material';
+import { FormControl, FormHelperText, InputLabel, OutlinedInput } from '@mui/material';
 
 const FormikInput = ({ field: { ...fields }, form: { touched, errors }, ...props }): React.ReactNode => {
     const {

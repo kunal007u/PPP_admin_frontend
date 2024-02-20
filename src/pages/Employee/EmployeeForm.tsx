@@ -9,6 +9,7 @@ import { PAGINATION } from '../../shared/constants/pagination';
 import { IDesignationModel } from '../../models/designation';
 import { DateToLocalDateString } from '../../utils/dateFormat';
 import employeeService from '../../services/employee-service';
+import { EmployeeValidationSchema } from '../../validation/employee';
 
 interface EmployeeFormProps {
     employee: IEmployeesModel;
@@ -36,11 +37,12 @@ const EmployeeForm: React.FC<EmployeeFormProps> = ({ employee, onEmployeeAdd, ha
         designation: {
             id: null,
         },
+        designation_id: 0,
     };
 
     const employeeObj = { designation_id: employee?.designation?.id || 0, ...employee }
 
-    const getData = () => employeeObj || initialState;
+    const getData = () => employee ? employeeObj : initialState;
 
     const [designations, setDesignations] = React.useState([]);
 
@@ -69,25 +71,41 @@ const EmployeeForm: React.FC<EmployeeFormProps> = ({ employee, onEmployeeAdd, ha
     };
 
     const handleSubmit = async (value: IEmployeesModel) => {
-        console.log("🚀 ~ handleSubmit ~ value:", value)
         const submitObj = { designation: value?.designation_id, ...value, phone: `+91${value?.phone}` }
-        await employeeService
-            .createEmployee(submitObj)
-            .then((response) => {
-                const { status, message } = response?.data;
-                if (status) {
-                    onEmployeeAdd();
-                    toast.success(message);
-                }
-            })
-            .catch((error: Error) => toast.error(error?.message));
+
+        const formData = new FormData();
+        for (const element of Object.keys(submitObj)) formData.append(element, submitObj[element]);
+
+        if (employee?.id) {
+            await employeeService
+                .updateEmployee(employee?.id, formData)
+                .then((response) => {
+                    const { status, message } = response?.data;
+                    if (status) {
+                        onEmployeeAdd();
+                        toast.success(message);
+                    }
+                })
+                .catch((error: Error) => toast.error(error?.message));
+        } else {
+            await employeeService
+                .createEmployee(formData)
+                .then((response) => {
+                    const { status, message } = response?.data;
+                    if (status) {
+                        onEmployeeAdd();
+                        toast.success(message);
+                    }
+                })
+                .catch((error: Error) => toast.error(error?.message));
+        }
     };
 
     return (
         <Formik
             initialValues={getData()}
             onSubmit={handleSubmit}
-            // validationSchema={EmployeeValidationSchema}
+            validationSchema={EmployeeValidationSchema}
             enableReinitialize={true}
             validateOnBlur={false}
             validateOnChange={true}
@@ -191,11 +209,11 @@ const EmployeeForm: React.FC<EmployeeFormProps> = ({ employee, onEmployeeAdd, ha
                                     <label>Image</label>
                                     <Field
                                         placeholder="Image"
-                                        name="image"
+                                        name="photo"
                                         onChange={(files) => {
                                             const file = files?.type === "application/pdf" ? files : URL.createObjectURL(files)
                                             setPreview(file);
-                                            setFieldValue('image', file)
+                                            setFieldValue('photo', files)
                                         }}
                                         preview={preview}
                                         component={CustomDropzoneInput}

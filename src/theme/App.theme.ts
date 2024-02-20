@@ -9,7 +9,7 @@ let portalTheme = createTheme({
         primary: {
             main: '#165496',
             dark: '#c45227',
-            light: '#de6031',
+            // light: '#de6031',
         },
         secondary: {
             main: '#ED008C',
@@ -903,6 +903,11 @@ portalTheme = createTheme(portalTheme, {
                     '& .MuiPickersDay-root': {
                         width: 32,
                         height: 32,
+                        '&.Mui-selected': {
+                            '&:hover': {
+                                backgroundColor: [portalTheme.palette.primary.main],
+                            },
+                        },
                         '& .PrivatePickersSlideTransition-root': {
                             minHeight: 196,
                         },

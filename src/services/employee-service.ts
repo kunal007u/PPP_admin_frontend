@@ -13,8 +13,11 @@ const getAllEmployees = async (search: string, pagination: Pagination): Promise<
 const getEmployeeById = async (employee_id: number): Promise<AxiosResponse<ApiResponseModel<IEmployeesModel>>> =>
     httpService.get<ApiResponseModel<IEmployeesModel>>(`${endPointBaseURL}/${employee_id}/`);
 
-const createEmployee = async (requestBody: IEmployeesModel): Promise<AxiosResponse<ApiResponseModel<boolean>>> =>
+const createEmployee = async (requestBody: FormData): Promise<AxiosResponse<ApiResponseModel<boolean>>> =>
     httpService.post<ApiResponseModel<boolean>>(`${endPointBaseURL}/`, requestBody);
+
+const updateEmployee = async (id: number, requestBody: FormData): Promise<AxiosResponse<ApiResponseModel<boolean>>> =>
+    httpService.patch<ApiResponseModel<boolean>>(`${endPointBaseURL}/${id}/`, requestBody);
 
 const activeDeactiveEmployee = async (id: number, requestBody: { is_active: boolean }): Promise<AxiosResponse<ApiResponseModel<boolean>>> =>
     httpService.patch<ApiResponseModel<boolean>>(`${endPointBaseURL}/${id}/`, requestBody);
@@ -25,7 +28,8 @@ const deleteEmployee = async (id: number): Promise<AxiosResponse<ApiResponseMode
 export default {
     getAllEmployees,
     getEmployeeById,
+    createEmployee,
+    updateEmployee,
     activeDeactiveEmployee,
     deleteEmployee,
-    createEmployee
 };
