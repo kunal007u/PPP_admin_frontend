@@ -74,7 +74,24 @@ const EmployeeForm: React.FC<EmployeeFormProps> = ({ employee, onEmployeeAdd, ha
         const submitObj = { designation: value?.designation_id, ...value, phone: `+91${value?.phone}` }
 
         const formData = new FormData();
-        for (const element of Object.keys(submitObj)) formData.append(element, submitObj[element]);
+        // for (const element of Object.keys(submitObj)) formData.append(element, submitObj[element]);
+
+        Object.entries(submitObj).forEach(([key, values]: any) => {
+
+            if (key === 'photo' && !(values instanceof File)) {
+                console.log("hello");
+                return;
+            }
+            {
+                if (Array.isArray(values)) {
+                    values.forEach((v) => {
+                        formData.append(`${key}`, v);
+                    });
+                } else {
+                    formData.append(key, values);
+                }
+            }
+        })
 
         if (employee?.id) {
             await employeeService
@@ -226,7 +243,7 @@ const EmployeeForm: React.FC<EmployeeFormProps> = ({ employee, onEmployeeAdd, ha
                                             setFieldValue('photo', files)
                                         }}
                                         preview={preview}
-                                        onRemoveImg={(e)=>{
+                                        onRemoveImg={(e) => {
                                             e.stopPropagation();
                                             setPreview(null);
                                             setFieldValue('photo', null)

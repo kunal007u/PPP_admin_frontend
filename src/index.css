@@ -11,13 +11,21 @@
 
 aside{
     width: 250px;
+    height: 100vh;
     transition: width 0.3s linear;
+    overflow: auto;
+}
+
+aside::-webkit-scrollbar{
+    display: none;
 }
 
 .right-side-component{
+    height: 100vh;
     width: calc(100vw - 250px);
     transition: width 0.3s linear;
     padding: 20px;
+    overflow: auto;
 }
 
 .hide-sidebar .main-layout .right-side-component{

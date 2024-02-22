@@ -1,5 +1,4 @@
 import { Table, TableBody, TableCell, TableHead, TableRow } from '@mui/material';
-import React from 'react'
 import { IColumn } from '../../models/base-type';
 
 const CustomTablePopup = (props) => {

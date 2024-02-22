@@ -897,6 +897,14 @@ portalTheme = createTheme(portalTheme, {
             },
         },
 
+        MuiBackdrop: {
+            styleOverrides: {
+                root: {
+                   backdropFilter: 'blur(3px)',
+                },
+            },
+        },
+
         MuiCalendarPicker: {
             styleOverrides: {
                 root: {

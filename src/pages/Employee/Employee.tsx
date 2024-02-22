@@ -373,7 +373,7 @@ const Employee: React.FC = () => {
                 PageActions.PageChange,
                 page,
                 pageRef.current
-              )
+              ) 
             )
           }
           onRowsPerPageChange={(rowsPerPage) =>
