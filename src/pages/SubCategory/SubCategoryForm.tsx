@@ -3,10 +3,11 @@ import { toast } from 'react-toastify';
 import { Field, Formik } from 'formik';
 import { Button, DialogActions, DialogContent, Grid } from '@mui/material';
 import { FormikInput, FormikSelect } from '../../shared/formik-fields';
-import { ICategoryModel, ISubCategoryModel, ISubCategoryRequestModel } from '../../models/category';
+import { ICategoryModel, ISubCategoryModel } from '../../models/category';
 import categoryService from '../../services/category-service';
 import sub_categoryService from '../../services/sub_category-service';
 import { SubCategoryValidationSchema } from '../../validation/category';
+import { generatePayload } from '../../utils/commonFunctions';
 
 interface SubCategoryFormProps {
     subCategory: ISubCategoryModel;
@@ -17,15 +18,13 @@ interface SubCategoryFormProps {
 const SubCategoryForm: React.FC<SubCategoryFormProps> = ({ subCategory, onSubCategoryAdd, handleDialogClose }) => {
     const [categories, setCategories] = React.useState([]);
 
-    const initialState: ISubCategoryRequestModel = {
+    const initialState: ISubCategoryModel = {
         id: null,
         sub_category_name: '',
         category: 0,
     };
 
-    const subCategoryObj = { ...subCategory, category: subCategory?.category?.id, }
-
-    const getData = () => subCategory ? subCategoryObj : initialState;
+    const getData = () => subCategory || initialState;
 
     React.useEffect(() => {
         (async function fetchCategories() {
@@ -52,9 +51,10 @@ const SubCategoryForm: React.FC<SubCategoryFormProps> = ({ subCategory, onSubCat
     };
 
     const handleSubmit = async (value: ISubCategoryModel) => {
+        const updatePayload = generatePayload(subCategory, value);
         if (subCategory?.id) {
             await sub_categoryService
-                .updateSubCategory(subCategory?.id, value)
+                .updateSubCategory(subCategory?.id, updatePayload)
                 .then((response) => {
                     const { status, message } = response?.data;
                     if (status) {
@@ -66,7 +66,7 @@ const SubCategoryForm: React.FC<SubCategoryFormProps> = ({ subCategory, onSubCat
                 .catch((error: Error) => toast.error(error?.message));
         } else {
             await sub_categoryService
-                .createSubCategory(value)
+                .createSubCategory(updatePayload)
                 .then((response) => {
                     const { status, message } = response?.data;
                     if (status) {

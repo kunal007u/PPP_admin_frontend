@@ -9,6 +9,6 @@ export const EmployeeValidationSchema = () => {
         address: Yup.string().required('Address is required!'),
         joining_date: Yup.string().required('Joining Date is required!'),
         salary: Yup.string().required('Salary is required!'),
-        designation_id: Yup.string().required('Designation is required!'),
+        designation: Yup.number().nullable().required('Designation is required!').moreThan(0, 'Designation is required!'),
     });
 };

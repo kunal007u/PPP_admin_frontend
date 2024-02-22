@@ -1,4 +1,5 @@
 import { IBaseCreateRequest, IBaseUpdateRequest } from "../base-type";
+import { IDesignationModel } from "../designation";
 
 export interface IEmployeesModel extends IBaseCreateRequest, IBaseUpdateRequest {
     id: number;
@@ -11,11 +12,8 @@ export interface IEmployeesModel extends IBaseCreateRequest, IBaseUpdateRequest 
     salary: string;
     photo: string;
     is_active?: boolean;
-    designation: {
-        id: number;
-        designation_name?: string;
-    };
-    designation_id?: number | string;
+    designation: IDesignationModel | number;
+    designation_name?: string;
 }
 
 

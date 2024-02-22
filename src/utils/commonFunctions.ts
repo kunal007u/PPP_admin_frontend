@@ -13,6 +13,17 @@ import { camelCase } from 'lodash';
 
 export const stringIsNumber = (value) => isNaN(Number(value)) === false;
 
+// Turn payload into patch Api payload
+export const generatePayload = (formData, originalData) => {
+  const payload: any = {};
+  for (const key in formData) {
+    if (formData[key] !== originalData[key]) {
+      payload[key] = originalData[key];
+    }
+  }
+  return payload;
+};
+
 // Turn enum into array
 export const enumToArray = (enumeration) => {
   return Object.keys(enumeration)
@@ -20,6 +31,7 @@ export const enumToArray = (enumeration) => {
     .map((key) => enumeration[key]);
 };
 
+// Turn api response into camelizeKeys response
 export const camelizeKeys = (obj) => {
   if (Array.isArray(obj)) {
     return obj.map((v) => camelizeKeys(v));
