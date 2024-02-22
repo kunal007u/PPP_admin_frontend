@@ -3,10 +3,11 @@ import { toast } from 'react-toastify';
 import { Field, Formik } from 'formik';
 import { Button, DialogActions, DialogContent, Grid } from '@mui/material';
 import { FormikInput, FormikSelect } from '../../shared/formik-fields';
-import { IProductModel, ICompanyModel, IProductRequestModel } from '../../models/category';
+import { IProductModel, ICompanyModel } from '../../models/category';
 import productService from '../../services/product-service';
 import companyService from '../../services/company-service';
 import { ProductValidationSchema } from '../../validation/category';
+import { generatePayload } from '../../utils/commonFunctions';
 
 interface ProductFormProps {
     product: IProductModel;
@@ -17,7 +18,7 @@ interface ProductFormProps {
 const ProductForm: React.FC<ProductFormProps> = ({ product, onProductAdd, handleDialogClose }) => {
     const [companies, setCompanies] = React.useState([]);
 
-    const initialState: IProductRequestModel = {
+    const initialState: IProductModel = {
         id: null,
         product_name: '',
         description: '',
@@ -25,9 +26,7 @@ const ProductForm: React.FC<ProductFormProps> = ({ product, onProductAdd, handle
         company: 0,
     };
 
-    const productObj = { ...product, company: product?.company?.id, }
-
-    const getData = () => product ? productObj : initialState;
+    const getData = () => product || initialState;
 
     React.useEffect(() => {
         (async function fetchCompanies() {
@@ -54,9 +53,10 @@ const ProductForm: React.FC<ProductFormProps> = ({ product, onProductAdd, handle
     };
 
     const handleSubmit = async (value: IProductModel) => {
+        const updatePayload = generatePayload(product, value);
         if (product?.id) {
             await productService
-                .updateProduct(product?.id, value)
+                .updateProduct(product?.id, updatePayload)
                 .then((response) => {
                     const { status, message } = response?.data;
                     if (status) {
@@ -68,7 +68,7 @@ const ProductForm: React.FC<ProductFormProps> = ({ product, onProductAdd, handle
                 .catch((error: Error) => toast.error(error?.message));
         } else {
             await productService
-                .createProduct(value)
+                .createProduct(updatePayload)
                 .then((response) => {
                     const { status, message } = response?.data;
                     if (status) {

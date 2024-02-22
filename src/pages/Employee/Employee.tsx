@@ -100,7 +100,24 @@ const Employee: React.FC = () => {
         if (status) {
           totalCountRef.current = response?.data?.data?.total;
           const responseData = response?.data?.data?.results;
-          setEmployees(responseData);
+          const mapResponseToColumns = (res) => {
+            return {
+              id: res?.id,
+              name: res?.name ? res?.name : '',
+              address: res?.address ? res?.address : '',
+              phone: res?.phone ? res?.phone : '',
+              aadhar_card_number: res?.aadhar_card_number ? res?.aadhar_card_number : '',
+              pan_card_number: res?.pan_card_number ? res?.pan_card_number : '',
+              joining_date: res?.joining_date ? res?.joining_date : '',
+              salary: res?.salary ? res?.salary : '',
+              photo: res?.photo ? res?.photo : '',
+              is_active: res?.is_active,
+              designation: res?.designation ? res?.designation?.id : 0,
+              designation_name: res?.designation ? res?.designation?.designation_name : '',
+            };
+          };
+          const customResponse = responseData.map(mapResponseToColumns);
+          setEmployees(customResponse);
         } else {
           setEmployees([]);
         }
@@ -318,7 +335,7 @@ const Employee: React.FC = () => {
                     <TableCell>{!pageRef.current ? index + 1 : index + 1 + ((pageRef.current.page - 1) * pageRef.current.limit)}</TableCell>
                     <TableCell className='capitalize'>{employee?.name ?? ''}</TableCell>
                     <TableCell>{employee?.phone ?? ''}</TableCell>
-                    <TableCell className='capitalize'>{employee?.designation?.designation_name ?? ''}</TableCell>
+                    <TableCell className='capitalize'>{employee?.designation_name ?? ''}</TableCell>
                     <TableCell>{employee?.salary ?? ''}</TableCell>
                     <TableCell className="text-center w-[230px]">
                       <Switch

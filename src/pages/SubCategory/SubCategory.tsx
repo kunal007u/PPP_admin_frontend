@@ -89,7 +89,17 @@ const SubCategory: React.FC = () => {
                 if (status) {
                     totalCountRef.current = response?.data?.data?.total;
                     const responseData = response?.data?.data?.results;
-                    setSubCategories(responseData);
+                    const mapResponseToColumns = (res) => {
+                        return {
+                            id: res?.id,
+                            sub_category_name: res?.sub_category_name ?? '',
+                            is_active: res?.is_active, 
+                            category: res?.category ? res?.category?.id : 0,
+                            category_name: res?.category ? res?.category?.category_name : '',
+                        };
+                    };
+                    const customResponse = responseData.map(mapResponseToColumns);
+                    setSubCategories(customResponse);
                 } else {
                     setSubCategories([]);
                 }
@@ -302,7 +312,7 @@ const SubCategory: React.FC = () => {
                                     <TableRow key={index} className="table-row" >
                                         <TableCell>{!pageRef.current ? index + 1 : index + 1 + ((pageRef.current.page - 1) * pageRef.current.limit)}</TableCell>
                                         <TableCell className='capitalize'>{subCategory?.sub_category_name ?? ''}</TableCell>
-                                        <TableCell className='capitalize'>{subCategory?.category?.category_name ?? ''}</TableCell>
+                                        <TableCell className='capitalize'>{subCategory?.category_name ?? ''}</TableCell>
                                         <TableCell className="text-center w-[230px]">
                                             <Switch
                                                 className='mr-2'

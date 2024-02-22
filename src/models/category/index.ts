@@ -10,26 +10,16 @@ export interface ISubCategoryModel extends IBaseCreateRequest, IBaseUpdateReques
     id?: number;
     sub_category_name?: string;
     is_active?: boolean;
-    category?: ICategoryModel;
-}
-
-export interface ISubCategoryRequestModel {
-    id?: number;
-    sub_category_name?: string;
-    category?: number;
+    category?: ICategoryModel | number;
+    category_name?: string;
 }
 
 export interface ICompanyModel extends IBaseCreateRequest, IBaseUpdateRequest {
     id?: number;
     company_name?: string;
     is_active?: boolean;
-    sub_category?: ISubCategoryModel;
-}
-
-export interface ICompanyRequestModel {
-    id?: number;
-    company_name?: string;
-    sub_category?: number;
+    sub_category?: ISubCategoryModel | number;
+    sub_category_name?: string;
 }
 
 export interface IProductModel extends IBaseCreateRequest, IBaseUpdateRequest {
@@ -38,17 +28,6 @@ export interface IProductModel extends IBaseCreateRequest, IBaseUpdateRequest {
     description?: string;
     price?: string;
     is_active?: boolean;
-    company?: ICompanyModel;
+    company?: ICompanyModel | number;
+    company_name?: string;
 }
-
-export interface IProductRequestModel {
-    id?: number;
-    product_name?: string;
-    description?: string;
-    price?: string;
-    is_active?: boolean;
-    company?: number;
-}
-
-
-

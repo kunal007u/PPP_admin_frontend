@@ -89,7 +89,17 @@ const Company: React.FC = () => {
                 if (status) {
                     totalCountRef.current = response?.data?.data?.total;
                     const responseData = response?.data?.data?.results;
-                    setCompanies(responseData);
+                    const mapResponseToColumns = (res) => {
+                        return {
+                            id: res?.id,
+                            company_name: res?.company_name ?? '',
+                            is_active: res?.is_active,
+                            sub_category: res?.sub_category ? res?.sub_category?.id : 0,
+                            sub_category_name: res?.sub_category ? res?.sub_category?.sub_category_name : '',
+                        };
+                    };
+                    const customResponse = responseData.map(mapResponseToColumns);
+                    setCompanies(customResponse);
                 } else {
                     setCompanies([]);
                 }
@@ -302,7 +312,7 @@ const Company: React.FC = () => {
                                     <TableRow key={index} className="table-row" >
                                         <TableCell>{!pageRef.current ? index + 1 : index + 1 + ((pageRef.current.page - 1) * pageRef.current.limit)}</TableCell>
                                         <TableCell className='capitalize'>{company?.company_name ?? ''}</TableCell>
-                                        <TableCell className='capitalize'>{company?.sub_category?.sub_category_name ?? ''}</TableCell>
+                                        <TableCell className='capitalize'>{company?.sub_category_name ?? ''}</TableCell>
                                         <TableCell className="text-center w-[230px]">
                                             <Switch
                                                 className='mr-2'

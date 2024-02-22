@@ -10,6 +10,7 @@ import { IDesignationModel } from '../../models/designation';
 import { DateToLocalDateString } from '../../utils/dateFormat';
 import employeeService from '../../services/employee-service';
 import { EmployeeValidationSchema } from '../../validation/employee';
+import { generatePayload } from '../../utils/commonFunctions';
 
 interface EmployeeFormProps {
     employee: IEmployeesModel;
@@ -34,15 +35,10 @@ const EmployeeForm: React.FC<EmployeeFormProps> = ({ employee, onEmployeeAdd, ha
         joining_date: '',
         salary: '',
         photo: '',
-        designation: {
-            id: null,
-        },
-        designation_id: 0,
+        designation: 0,
     };
 
-    const employeeObj = { designation_id: employee?.designation?.id || 0, ...employee }
-
-    const getData = () => employee ? employeeObj : initialState;
+    const getData = () => employee || initialState;
 
     const [designations, setDesignations] = React.useState([]);
 
@@ -71,27 +67,10 @@ const EmployeeForm: React.FC<EmployeeFormProps> = ({ employee, onEmployeeAdd, ha
     };
 
     const handleSubmit = async (value: IEmployeesModel) => {
-        const submitObj = { designation: value?.designation_id, ...value, phone: `+91${value?.phone}` }
-
+        const updatePayload = generatePayload(employee, value);
+        
         const formData = new FormData();
-        // for (const element of Object.keys(submitObj)) formData.append(element, submitObj[element]);
-
-        Object.entries(submitObj).forEach(([key, values]: any) => {
-
-            if (key === 'photo' && !(values instanceof File)) {
-                console.log("hello");
-                return;
-            }
-            {
-                if (Array.isArray(values)) {
-                    values.forEach((v) => {
-                        formData.append(`${key}`, v);
-                    });
-                } else {
-                    formData.append(key, values);
-                }
-            }
-        })
+        for (const element of Object.keys(updatePayload)) formData.append(element, updatePayload[element]);
 
         if (employee?.id) {
             await employeeService
@@ -149,6 +128,7 @@ const EmployeeForm: React.FC<EmployeeFormProps> = ({ employee, onEmployeeAdd, ha
                                         placeholder="Phone"
                                         name="phone"
                                         value={values?.phone}
+                                        disabled={employee?.id > 0}
                                         onChange={(event) => setFieldValue("phone", event?.target?.value)}
                                         component={FormikInput}
                                     />
@@ -191,14 +171,14 @@ const EmployeeForm: React.FC<EmployeeFormProps> = ({ employee, onEmployeeAdd, ha
                                     <label>Select Designation</label>
                                     <Field
                                         placeholder="Select Designation"
-                                        name="designation_id"
-                                        value={values?.designation_id}
+                                        name="designation"
+                                        value={values?.designation}
                                         defaultOption
                                         options={designations?.map((designation: IDesignationModel) => ({
                                             title: designation?.designation_name,
                                             value: designation?.id,
                                         }))}
-                                        onChange={(event) => setFieldValue('designation_id', event?.target?.value)}
+                                        onChange={(event) => setFieldValue('designation', event?.target?.value)}
                                         component={FormikSelect}
                                     />
                                 </Grid>

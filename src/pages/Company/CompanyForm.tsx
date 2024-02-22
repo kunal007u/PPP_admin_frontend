@@ -3,10 +3,11 @@ import { toast } from 'react-toastify';
 import { Field, Formik } from 'formik';
 import { Button, DialogActions, DialogContent, Grid } from '@mui/material';
 import { FormikInput, FormikSelect } from '../../shared/formik-fields';
-import { ICompanyModel, ICompanyRequestModel, ISubCategoryModel } from '../../models/category';
+import { ICompanyModel, ISubCategoryModel } from '../../models/category';
 import sub_categoryService from '../../services/sub_category-service';
 import companyService from '../../services/company-service';
 import { CompanyValidationSchema } from '../../validation/category';
+import { generatePayload } from '../../utils/commonFunctions';
 
 interface CompanyFormProps {
     company: ICompanyModel;
@@ -17,15 +18,13 @@ interface CompanyFormProps {
 const CompanyForm: React.FC<CompanyFormProps> = ({ company, onCompanyAdd, handleDialogClose }) => {
     const [subCategories, setSubCategories] = React.useState([]);
 
-    const initialState: ICompanyRequestModel = {
+    const initialState: ICompanyModel = {
         id: null,
         company_name: '',
         sub_category: 0,
     };
 
-    const companyObj = { ...company, sub_category: company?.sub_category?.id }
-
-    const getData = () => company ? companyObj : initialState;
+    const getData = () => company || initialState;
 
     React.useEffect(() => {
         (async function fetchSubCategories() {
@@ -52,9 +51,10 @@ const CompanyForm: React.FC<CompanyFormProps> = ({ company, onCompanyAdd, handle
     };
 
     const handleSubmit = async (value: ICompanyModel) => {
+        const updatePayload = generatePayload(company, value);
         if (company?.id) {
             await companyService
-                .updateCompany(company?.id, value)
+                .updateCompany(company?.id, updatePayload)
                 .then((response) => {
                     const { status, message } = response?.data;
                     if (status) {
@@ -66,7 +66,7 @@ const CompanyForm: React.FC<CompanyFormProps> = ({ company, onCompanyAdd, handle
                 .catch((error: Error) => toast.error(error?.message));
         } else {
             await companyService
-                .createCompany(value)
+                .createCompany(updatePayload)
                 .then((response) => {
                     const { status, message } = response?.data;
                     if (status) {

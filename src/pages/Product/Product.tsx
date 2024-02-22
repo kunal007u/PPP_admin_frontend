@@ -97,7 +97,19 @@ const Product: React.FC = () => {
                 if (status) {
                     totalCountRef.current = response?.data?.data?.total;
                     const responseData = response?.data?.data?.results;
-                    setProducts(responseData);
+                    const mapResponseToColumns = (res) => {
+                        return {
+                            id: res?.id,
+                            product_name: res?.product_name ?? '',
+                            description: res?.description ?? '',
+                            price: res?.price ?? '',
+                            is_active: res?.is_active,
+                            company: res?.company ? res?.company?.id : 0,
+                            company_name: res?.company ? res?.company?.company_name : '',
+                        };
+                    };
+                    const customResponse = responseData.map(mapResponseToColumns);
+                    setProducts(customResponse);
                 } else {
                     setProducts([]);
                 }
@@ -310,7 +322,7 @@ const Product: React.FC = () => {
                                     <TableRow key={index} className="table-row" >
                                         <TableCell>{!pageRef.current ? index + 1 : index + 1 + ((pageRef.current.page - 1) * pageRef.current.limit)}</TableCell>
                                         <TableCell className='capitalize'>{product?.product_name ?? ''}</TableCell>
-                                        <TableCell className='capitalize'>{product?.company?.company_name ?? ''}</TableCell>
+                                        <TableCell className='capitalize'>{product?.company_name ?? ''}</TableCell>
                                         <TableCell className='capitalize'>{product?.price ?? ''}</TableCell>
                                         <TableCell className='capitalize'>{product?.description ?? ''}</TableCell>
                                         <TableCell className="text-center w-[230px]">
