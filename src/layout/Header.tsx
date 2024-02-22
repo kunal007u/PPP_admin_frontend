@@ -123,12 +123,9 @@ const Header = () => {
           horizontal: 'right',
         }}
       >
-        <div className="header">
-          <Typography variant="body1" className="light-text fw-300 mb-2p">
-            Welcome,
-          </Typography>
-          <Typography variant="body1">
-            {userData?.name ? userData?.name : 'Admin'}
+        <div className="">
+          <Typography variant="body1" className="light-text fw-300 mb-2p p-3">
+            Welcome, {userData?.name ? userData?.name : 'Admin'}
           </Typography>
         </div>
         <ul>

@@ -4,13 +4,29 @@
 
 
 .main-layout {
-    /* background-color: #165496; */
     background-color: #ebeff1;
     transition: all 0.3s linear;
+    display: flex;
 }
 
-.hide-sidebar .main-layout{
-    grid-template-columns: 70px 1fr;
+aside{
+    width: 250px;
+    transition: width 0.3s linear;
+}
+
+.right-side-component{
+    width: calc(100vw - 250px);
+    transition: width 0.3s linear;
+    padding: 20px;
+}
+
+.hide-sidebar .main-layout .right-side-component{
+    width: calc(100vw - 70px);
+
+}
+
+.hide-sidebar .main-layout aside{
+    width: 70px;
 }
 
 .rounded-logo-container{

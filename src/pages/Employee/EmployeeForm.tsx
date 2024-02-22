@@ -171,26 +171,6 @@ const EmployeeForm: React.FC<EmployeeFormProps> = ({ employee, onEmployeeAdd, ha
                                     />
                                 </Grid>
                                 <Grid item xs={12}>
-                                    <label>Joining Date</label>
-                                    <Field
-                                        name="joining_date"
-                                        value={values?.joining_date}
-                                        onChange={(value) => setFieldValue("joining_date", DateToLocalDateString(value))}
-                                        component={FormikDatePicker}
-                                    />
-                                </Grid>
-                                <Grid item xs={12}>
-                                    <label>Salary</label>
-                                    <Field
-                                        placeholder="Salary"
-                                        name="salary"
-                                        type='number'
-                                        value={values?.salary}
-                                        onChange={(event) => setFieldValue("salary", event?.target?.value)}
-                                        component={FormikInput}
-                                    />
-                                </Grid>
-                                <Grid item xs={12}>
                                     <label>Select Designation</label>
                                     <Field
                                         placeholder="Select Designation"
@@ -205,7 +185,37 @@ const EmployeeForm: React.FC<EmployeeFormProps> = ({ employee, onEmployeeAdd, ha
                                         component={FormikSelect}
                                     />
                                 </Grid>
-                                <Grid item xs={12}>
+                                {/* <Grid item xs={6}>
+                                    <label>Joining Date</label>
+                                    <Field
+                                        name="joining_date"
+                                        value={values?.joining_date}
+                                        onChange={(value) => setFieldValue("joining_date", DateToLocalDateString(value))}
+                                        component={FormikDatePicker}
+                                    />
+                                </Grid> */}
+                                <Grid item xs={6}>
+                                    <div className='mb-5'>
+                                        <label>Joining Date</label>
+                                        <Field
+                                            name="joining_date"
+                                            value={values?.joining_date}
+                                            onChange={(value) => setFieldValue("joining_date", DateToLocalDateString(value))}
+                                            component={FormikDatePicker}
+                                        />
+                                    </div>
+
+                                    <label>Salary</label>
+                                    <Field
+                                        placeholder="Salary"
+                                        name="salary"
+                                        type='number'
+                                        value={values?.salary}
+                                        onChange={(event) => setFieldValue("salary", event?.target?.value)}
+                                        component={FormikInput}
+                                    />
+                                </Grid>
+                                <Grid item xs={6}>
                                     <label>Image</label>
                                     <Field
                                         placeholder="Image"
@@ -216,6 +226,11 @@ const EmployeeForm: React.FC<EmployeeFormProps> = ({ employee, onEmployeeAdd, ha
                                             setFieldValue('photo', files)
                                         }}
                                         preview={preview}
+                                        onRemoveImg={(e)=>{
+                                            e.stopPropagation();
+                                            setPreview(null);
+                                            setFieldValue('photo', null)
+                                        }}
                                         component={CustomDropzoneInput}
                                     />
                                 </Grid>
