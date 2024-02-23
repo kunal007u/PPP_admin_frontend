@@ -17,7 +17,7 @@ const createEmployee = async (requestBody: FormData): Promise<AxiosResponse<ApiR
     httpService.post<ApiResponseModel<boolean>>(`${endPointBaseURL}/`, requestBody);
 
 const updateEmployee = async (id: number, requestBody: FormData): Promise<AxiosResponse<ApiResponseModel<boolean>>> =>
-    httpService.patch<ApiResponseModel<boolean>>(`${endPointBaseURL}/${id}/`, requestBody);
+    httpService.put<ApiResponseModel<boolean>>(`${endPointBaseURL}/${id}/`, requestBody);
 
 const activeDeactiveEmployee = async (id: number, requestBody: { is_active: boolean }): Promise<AxiosResponse<ApiResponseModel<boolean>>> =>
     httpService.patch<ApiResponseModel<boolean>>(`${endPointBaseURL}/${id}/`, requestBody);

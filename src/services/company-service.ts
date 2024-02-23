@@ -20,7 +20,7 @@ const createCompany = async (requestBody: ICompanyModel): Promise<AxiosResponse<
     httpService.post<ApiResponseModel<boolean>>(`${endPointBaseURL}/`, requestBody);
 
 const updateCompany = async (id: number, requestBody: ICompanyModel): Promise<AxiosResponse<ApiResponseModel<boolean>>> =>
-    httpService.patch<ApiResponseModel<boolean>>(`${endPointBaseURL}/${id}/`, requestBody);
+    httpService.put<ApiResponseModel<boolean>>(`${endPointBaseURL}/${id}/`, requestBody);
 
 const activeDeactiveCompany = async (id: number, requestBody: { is_active: boolean }): Promise<AxiosResponse<ApiResponseModel<boolean>>> =>
     httpService.patch<ApiResponseModel<boolean>>(`${endPointBaseURL}/${id}/`, requestBody);

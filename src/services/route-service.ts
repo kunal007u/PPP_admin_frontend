@@ -17,7 +17,7 @@ const createRoute = async (requestBody: IRouteModel): Promise<AxiosResponse<ApiR
     httpService.post<ApiResponseModel<boolean>>(`${endPointBaseURL}/`, requestBody);
 
 const updateRoute = async (id: number, requestBody: IRouteModel): Promise<AxiosResponse<ApiResponseModel<boolean>>> =>
-    httpService.patch<ApiResponseModel<boolean>>(`${endPointBaseURL}/${id}/`, requestBody);
+    httpService.put<ApiResponseModel<boolean>>(`${endPointBaseURL}/${id}/`, requestBody);
 
 const activeDeactiveRoute = async (id: number, requestBody: { is_active: boolean }): Promise<AxiosResponse<ApiResponseModel<boolean>>> =>
     httpService.patch<ApiResponseModel<boolean>>(`${endPointBaseURL}/${id}/`, requestBody);

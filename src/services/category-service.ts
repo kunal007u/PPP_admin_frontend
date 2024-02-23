@@ -20,7 +20,7 @@ const createCategory = async (requestBody: ICategoryModel): Promise<AxiosRespons
     httpService.post<ApiResponseModel<boolean>>(`${endPointBaseURL}/`, requestBody);
 
 const updateCategory = async (id: number, requestBody: ICategoryModel): Promise<AxiosResponse<ApiResponseModel<boolean>>> =>
-    httpService.patch<ApiResponseModel<boolean>>(`${endPointBaseURL}/${id}/`, requestBody);
+    httpService.put<ApiResponseModel<boolean>>(`${endPointBaseURL}/${id}/`, requestBody);
 
 const activeDeactiveCategory = async (id: number, requestBody: { is_active: boolean }): Promise<AxiosResponse<ApiResponseModel<boolean>>> =>
     httpService.patch<ApiResponseModel<boolean>>(`${endPointBaseURL}/${id}/`, requestBody);
