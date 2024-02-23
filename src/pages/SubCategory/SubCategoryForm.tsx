@@ -66,7 +66,7 @@ const SubCategoryForm: React.FC<SubCategoryFormProps> = ({ subCategory, onSubCat
                 .catch((error: Error) => toast.error(error?.message));
         } else {
             await sub_categoryService
-                .createSubCategory(updatePayload)
+                .createSubCategory(value)
                 .then((response) => {
                     const { status, message } = response?.data;
                     if (status) {

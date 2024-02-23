@@ -6,6 +6,7 @@ import { FormikInput } from '../../shared/formik-fields';
 import { ICategoryModel } from '../../models/category';
 import categoryService from '../../services/category-service';
 import { CategoryValidationSchema } from '../../validation/category';
+import { generatePayload } from '../../utils/commonFunctions';
 
 interface CategoryFormProps {
     category: ICategoryModel;
@@ -22,9 +23,10 @@ const CategoryForm: React.FC<CategoryFormProps> = ({ category, onCategoryAdd, ha
     const getData = () => category || initialState;
 
     const handleSubmit = async (value: ICategoryModel) => {
+        const updatePayload = generatePayload(category, value);
         if (category?.id) {
             await categoryService
-                .updateCategory(category?.id, value)
+                .updateCategory(category?.id, updatePayload)
                 .then((response) => {
                     const { status, message } = response?.data;
                     if (status) {

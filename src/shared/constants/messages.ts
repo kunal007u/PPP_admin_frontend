@@ -18,4 +18,6 @@ export default {
     ProductActiveDeActiveMsg: "Are you sure you want Active/Deactive the product!!",
     RouteDeleteMsg: 'Are you sure you want to delete this route?',
     RouteActiveDeActiveMsg: "Are you sure you want Active/Deactive the route!!",
+    ShopDeleteMsg: 'Are you sure you want to delete this shop?',
+    ShopActiveDeActiveMsg: "Are you sure you want Active/Deactive the shop!!",
 };

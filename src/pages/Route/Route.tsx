@@ -17,15 +17,13 @@ import { AiOutlineDelete, AiOutlineEdit, AiOutlineEye } from 'react-icons/ai'
 import { IRouteModel } from '../../models/route';
 import routeService from '../../services/route-service';
 import RouteForm from './RouteForm';
-import { Routing } from '../../routes/routing';
-import { useNavigate } from 'react-router-dom';
+import Map from '../../shared/components/Map';
 
 interface IRouteFilter {
     search: string;
 }
 
 const Route: React.FC = () => {
-    const navigate = useNavigate();
     const totalCountRef = React.useRef(Digits.One);
     const pageRef = React.useRef<Pagination>(PAGINATION);
     const formRef = React.useRef(null);
@@ -35,12 +33,15 @@ const Route: React.FC = () => {
     const [routeId, setRouteId] = React.useState(null);
     const [is_active, setIs_active] = React.useState(null);
     const [openDialog, setOpenDialog] = React.useState(false);
+    const [mapOpenDialog, setMapOpenDialog] = React.useState(false);
     const [openConfirmDialog, setOpenConfirmDialog] = React.useState(false);
     const [openConfirmDialogDelete, setOpenConfirmDialogDelete] = React.useState(false);
     const [loader, setLoader] = React.useState(false);
 
     const handleDialogOpen = () => setOpenDialog(true);
     const handleDialogClose = () => setOpenDialog(false);
+    const handleMapDialogOpen = () => setMapOpenDialog(true);
+    const handleMapDialogClose = () => setMapOpenDialog(false);
     const handleConfirmDialogOpen = () => setOpenConfirmDialog(true);
     const handleConfirmDialogClose = () => setOpenConfirmDialog(false);
     const handleConfirmDialogOpenForDelete = () => setOpenConfirmDialogDelete(true);
@@ -102,7 +103,31 @@ const Route: React.FC = () => {
                 if (status) {
                     totalCountRef.current = response?.data?.data?.total;
                     const responseData = response?.data?.data?.results;
-                    setRoutes(responseData);
+                    const mapResponseToColumns = (res) => {
+                        return {
+                            id: res?.id,
+                            route_name: res?.route_name ?? '',
+                            start_point_name: res?.start_point_name ?? '',
+                            end_point_name: res?.end_point_name ?? '',
+                            total_shops: res?.total_shops ?? 0,
+                            total_distance: res?.total_distance ?? 0,
+                            is_active: res?.is_active,
+                            start_lat: res?.start_lat ?? '',
+                            start_long: res?.start_long ?? '',
+                            end_lat: res?.end_lat ?? '',
+                            end_long: res?.end_long ?? '',
+                            startLocation: {
+                                lat: +res?.start_lat,
+                                lng: +res?.start_long
+                            },
+                            endLocation: {
+                                lat: +res?.end_lat,
+                                lng: +res?.end_long
+                            },
+                        };
+                    };
+                    const customResponse = responseData.map(mapResponseToColumns);
+                    setRoutes(customResponse);
                     setLoader(false)
                 } else {
                     setRoutes([]);
@@ -126,8 +151,9 @@ const Route: React.FC = () => {
         handleDialogOpen();
     };
 
-    const handleViewClick = (id: number) => {
-        navigate(`${Routing.Route}/${id}`)
+    const handleViewClick = (route: IRouteModel) => {
+        routeRef.current = route;
+        handleMapDialogOpen();
     };
 
     const onRouteAdd = () => {
@@ -350,7 +376,7 @@ const Route: React.FC = () => {
                                                 size="medium"
                                                 edge="start"
                                                 disableFocusRipple
-                                                onClick={() => handleViewClick(route?.id)}
+                                                onClick={() => handleViewClick(route)}
                                             >
                                                 <AiOutlineEye color="#6f7983" />
                                             </IconButton>
@@ -404,6 +430,20 @@ const Route: React.FC = () => {
                         route={routeRef.current}
                         onRouteAdd={onRouteAdd}
                         handleDialogClose={handleDialogClose}
+                    />
+                }
+            />
+
+            <DialogForm
+                scroll='body'
+                maxWidth="lg"
+                title="Map"
+                openDialog={mapOpenDialog}
+                handleDialogClose={handleMapDialogClose}
+                bodyContent={
+                    <Map
+                        startLocation={routeRef.current?.startLocation}
+                        endLocation={routeRef.current?.endLocation}
                     />
                 }
             />

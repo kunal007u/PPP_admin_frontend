@@ -13,14 +13,14 @@ const getAllCategories = async (search: string, pagination: Pagination): Promise
 const getAllCategoriesForDD = async (): Promise<AxiosResponse<ApiResponseModel<Array<ICategoryModel>>>> =>
     httpService.get<ApiResponseModel<Array<ICategoryModel>>>(`${endPointBaseURL}/?pagination=false`);
 
-const getCategoryById = async (category_id: number): Promise<AxiosResponse<ApiResponseModel<ICategoryModel>>> =>
-    httpService.get<ApiResponseModel<ICategoryModel>>(`${endPointBaseURL}/${category_id}/`);
+const getCategoryById = async (id: number): Promise<AxiosResponse<ApiResponseModel<ICategoryModel>>> =>
+    httpService.get<ApiResponseModel<ICategoryModel>>(`${endPointBaseURL}/${id}/`);
 
 const createCategory = async (requestBody: ICategoryModel): Promise<AxiosResponse<ApiResponseModel<boolean>>> =>
     httpService.post<ApiResponseModel<boolean>>(`${endPointBaseURL}/`, requestBody);
 
 const updateCategory = async (id: number, requestBody: ICategoryModel): Promise<AxiosResponse<ApiResponseModel<boolean>>> =>
-    httpService.patch<ApiResponseModel<boolean>>(`${endPointBaseURL}/${id}/`, requestBody);
+    httpService.put<ApiResponseModel<boolean>>(`${endPointBaseURL}/${id}/`, requestBody);
 
 const activeDeactiveCategory = async (id: number, requestBody: { is_active: boolean }): Promise<AxiosResponse<ApiResponseModel<boolean>>> =>
     httpService.patch<ApiResponseModel<boolean>>(`${endPointBaseURL}/${id}/`, requestBody);
