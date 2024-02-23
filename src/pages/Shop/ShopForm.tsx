@@ -18,7 +18,6 @@ interface ShopFormProps {
 }
 
 const ShopForm: React.FC<ShopFormProps> = ({ shop, onShopAdd, handleDialogClose }) => {
-    console.log("🚀 ~ shop:", shop)
     const [routes, setRoutes] = React.useState([]);
     const [salesmans, setSalesmans] = React.useState([]);
 
