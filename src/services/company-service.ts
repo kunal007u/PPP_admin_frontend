@@ -13,8 +13,8 @@ const getAllCompanies = async (search: string, pagination: Pagination): Promise<
 const getAllCompaniesForDD = async (): Promise<AxiosResponse<ApiResponseModel<Array<ICompanyModel>>>> =>
     httpService.get<ApiResponseModel<Array<ICompanyModel>>>(`${endPointBaseURL}/?pagination=false`);
 
-const getCompanyById = async (category_id: number): Promise<AxiosResponse<ApiResponseModel<ICompanyModel>>> =>
-    httpService.get<ApiResponseModel<ICompanyModel>>(`${endPointBaseURL}/${category_id}/`);
+const getCompanyById = async (id: number): Promise<AxiosResponse<ApiResponseModel<ICompanyModel>>> =>
+    httpService.get<ApiResponseModel<ICompanyModel>>(`${endPointBaseURL}/${id}/`);
 
 const createCompany = async (requestBody: ICompanyModel): Promise<AxiosResponse<ApiResponseModel<boolean>>> =>
     httpService.post<ApiResponseModel<boolean>>(`${endPointBaseURL}/`, requestBody);

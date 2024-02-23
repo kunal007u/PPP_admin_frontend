@@ -68,7 +68,7 @@ const ProductForm: React.FC<ProductFormProps> = ({ product, onProductAdd, handle
                 .catch((error: Error) => toast.error(error?.message));
         } else {
             await productService
-                .createProduct(updatePayload)
+                .createProduct(value)
                 .then((response) => {
                     const { status, message } = response?.data;
                     if (status) {

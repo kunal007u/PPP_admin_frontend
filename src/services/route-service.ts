@@ -10,8 +10,11 @@ const endPointBaseURL = `route`;
 const getAllRoutes = async (search: string, pagination: Pagination): Promise<AxiosResponse<ApiResponseModel<SearchResult<IRouteModel>>>> =>
     httpService.get<ApiResponseModel<SearchResult<IRouteModel>>>(`${endPointBaseURL}/?search=${search ? search : ''}&limit=${pagination?.limit ? pagination?.limit : 10}&page=${pagination?.page ? pagination?.page : 1}`);
 
-const getRouteById = async (category_id: number): Promise<AxiosResponse<ApiResponseModel<IRouteModel>>> =>
-    httpService.get<ApiResponseModel<IRouteModel>>(`${endPointBaseURL}/${category_id}/`);
+const getAllRoutesForDD = async (): Promise<AxiosResponse<ApiResponseModel<Array<IRouteModel>>>> =>
+    httpService.get<ApiResponseModel<Array<IRouteModel>>>(`${endPointBaseURL}/?pagination=false`);
+
+const getRouteById = async (id: number): Promise<AxiosResponse<ApiResponseModel<IRouteModel>>> =>
+    httpService.get<ApiResponseModel<IRouteModel>>(`${endPointBaseURL}/${id}/`);
 
 const createRoute = async (requestBody: IRouteModel): Promise<AxiosResponse<ApiResponseModel<boolean>>> =>
     httpService.post<ApiResponseModel<boolean>>(`${endPointBaseURL}/`, requestBody);
@@ -27,6 +30,7 @@ const deleteRoute = async (id: number): Promise<AxiosResponse<ApiResponseModel<b
 
 export default {
     getAllRoutes,
+    getAllRoutesForDD,
     getRouteById,
     createRoute,
     updateRoute,

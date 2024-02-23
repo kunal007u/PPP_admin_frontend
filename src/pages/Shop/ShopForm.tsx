@@ -1,0 +1,254 @@
+import React from 'react';
+import { toast } from 'react-toastify';
+import { Field, Formik } from 'formik';
+import { Button, DialogActions, DialogContent, Grid } from '@mui/material';
+import { FormikInput, FormikSelect } from '../../shared/formik-fields';
+import { generatePayload } from '../../utils/commonFunctions';
+import { IRouteModel, IShopModel } from '../../models/route';
+import Category from './../Category/Category';
+import shopService from '../../services/shop-service';
+import { IEmployeesModel } from '../../models/employee';
+import routeService from '../../services/route-service';
+import employeeService from '../../services/employee-service';
+
+interface ShopFormProps {
+    shop: IShopModel;
+    onShopAdd?: () => void;
+    handleDialogClose: () => void;
+}
+
+const ShopForm: React.FC<ShopFormProps> = ({ shop, onShopAdd, handleDialogClose }) => {
+    console.log("🚀 ~ shop:", shop)
+    const [routes, setRoutes] = React.useState([]);
+    const [salesmans, setSalesmans] = React.useState([]);
+
+    const initialState: IShopModel = {
+        id: null,
+        target: null,
+        shop_name: '',
+        address: '',
+        phone: '',
+        contact_person_name: '',
+        lat: '',
+        long: '',
+        route: 0,
+        salesman: 0,
+    };
+
+    const getData = () => shop || initialState;
+
+    React.useEffect(() => {
+        (async function fetchResults() {
+            getRoutes();
+            getSalesmans();
+        })();
+        return () => {
+            setRoutes([])
+            setSalesmans([])
+        }
+    }, []);
+
+    const getRoutes = async () => {
+        await routeService
+            .getAllRoutesForDD()
+            .then((response) => {
+                const { status } = response?.data;
+                if (status) {
+                    const responseData = response?.data?.data;
+                    setRoutes(responseData);
+                } else {
+                    setRoutes([]);
+                }
+            })
+            .catch((error: Error) => toast.error(error?.message));
+    };
+
+    const getSalesmans = async () => {
+        await employeeService
+            .getAllSalesmansForDD()
+            .then((response) => {
+                const { status } = response?.data;
+                if (status) {
+                    const responseData = response?.data?.data;
+                    setSalesmans(responseData);
+                } else {
+                    setSalesmans([]);
+                }
+            })
+            .catch((error: Error) => toast.error(error?.message));
+    };
+
+    const handleSubmit = async (value: IShopModel) => {
+        const updatePayload = generatePayload(shop, value);
+        if (shop?.id) {
+            await shopService
+                .updateShop(shop?.id, updatePayload)
+                .then((response) => {
+                    const { status, message } = response?.data;
+                    if (status) {
+                        onShopAdd();
+                        handleDialogClose();
+                        toast.success(message);
+                    }
+                })
+                .catch((error: Error) => toast.error(error?.message));
+        } else {
+            await shopService
+                .createShop(value)
+                .then((response) => {
+                    const { status, message } = response?.data;
+                    if (status) {
+                        onShopAdd();
+                        handleDialogClose();
+                        toast.success(message);
+                    }
+                })
+                .catch((error: Error) => toast.error(error?.message));
+        }
+    };
+
+    return (
+        <Formik
+            initialValues={getData()}
+            onSubmit={handleSubmit}
+            // validationSchema={ShopValidationSchema}
+            enableReinitialize={true}
+            validateOnBlur={false}
+            validateOnChange={true}
+        >
+            {(props) => {
+                const { values, setFieldValue, handleSubmit } = props;
+                return (
+                    <form onSubmit={handleSubmit} noValidate>
+                        <DialogContent>
+                            <Grid container spacing={3}>
+                                <Grid item xs={4}>
+                                    <label>Shop Name</label>
+                                    <Field
+                                        placeholder="Shop Name"
+                                        name="shop_name"
+                                        value={values?.shop_name}
+                                        onChange={(event) => setFieldValue("shop_name", event.target?.value)}
+                                        component={FormikInput}
+                                    />
+                                </Grid>
+                                <Grid item xs={4}>
+                                    <label>Conatct Person Name</label>
+                                    <Field
+                                        placeholder="Conatct Person Name"
+                                        name="contact_person_name"
+                                        value={values?.contact_person_name}
+                                        onChange={(event) => setFieldValue("contact_person_name", event.target?.value)}
+                                        component={FormikInput}
+                                    />
+                                </Grid>
+                                <Grid item xs={4}>
+                                    <label>Phone</label>
+                                    <Field
+                                        placeholder="Phone"
+                                        name="phone"
+                                        value={values?.phone}
+                                        onChange={(event) => setFieldValue("phone", event.target?.value)}
+                                        component={FormikInput}
+                                    />
+                                </Grid>
+                                <Grid item xs={6}>
+                                    <label>Address</label>
+                                    <Field
+                                        placeholder="Address"
+                                        name="address"
+                                        multiline
+                                        maxRows={4}
+                                        minRows={4}
+                                        value={values?.address}
+                                        onChange={(event) => setFieldValue("address", event.target?.value)}
+                                        component={FormikInput}
+                                    />
+                                </Grid>
+                                <Grid item xs={6}>
+                                    <Grid item xs={12}>
+                                        <label>Latitude</label>
+                                        <Field
+                                            placeholder="Latitude"
+                                            name="lat"
+                                            value={values?.lat}
+                                            onChange={(event) => setFieldValue("lat", event.target?.value)}
+                                            component={FormikInput}
+                                        />
+                                    </Grid>
+                                    <Grid item xs={12} className='mt-3'>
+                                        <label>Longitude</label>
+                                        <Field
+                                            placeholder="Longitude"
+                                            name="long"
+                                            value={values?.long}
+                                            onChange={(event) => setFieldValue("long", event.target?.value)}
+                                            component={FormikInput}
+                                        />
+                                    </Grid>
+                                </Grid>
+                                <Grid item xs={6}>
+                                    <label>Select Route</label>
+                                    <Field
+                                        placeholder="Select Route"
+                                        name="route"
+                                        value={values?.route}
+                                        defaultOption
+                                        options={routes?.map((route: IRouteModel) => ({
+                                            title: route?.route_name,
+                                            value: route?.id,
+                                        }))}
+                                        onChange={(event) => setFieldValue('route', event.target?.value)}
+                                        component={FormikSelect}
+                                    />
+                                </Grid>
+                                <Grid item xs={6}>
+                                    <label>Select SalesMan</label>
+                                    <Field
+                                        placeholder="Select SalesMan"
+                                        name="salesman"
+                                        value={values?.salesman}
+                                        defaultOption
+                                        options={salesmans?.map((salesman: IEmployeesModel) => ({
+                                            title: salesman?.name,
+                                            value: salesman?.id,
+                                        }))}
+                                        onChange={(event) => setFieldValue("salesman", event.target?.value)}
+                                        component={FormikSelect}
+                                    />
+                                </Grid>
+                                {/* <Grid item xs={12}>
+                                    <label>target</label>
+                                    <Field
+                                        placeholder="target"
+                                        name="target"
+                                        value={values?.target}
+                                        onChange={(event) => setFieldValue("target", event.target?.value)}
+                                        component={FormikInput}
+                                    />
+                                </Grid>
+                                <Grid item xs={12}>
+                                    <label>category</label>
+                                    <Field
+                                        placeholder="category"
+                                        name="category"
+                                        value={values?.category}
+                                        onChange={(event) => setFieldValue("category", event.target?.value)}
+                                        component={FormikSelect}
+                                    />
+                                </Grid> */}
+                            </Grid>
+                        </DialogContent>
+                        <DialogActions>
+                            <Button variant="contained" type="submit" className='w-full outlinedBtn'>
+                                {shop?.id ? 'Update' : 'Add'}
+                            </Button>
+                        </DialogActions>
+                    </form>
+                );
+            }}
+        </Formik>
+    )
+}
+
+export default ShopForm

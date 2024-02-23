@@ -69,10 +69,9 @@ const EmployeeForm: React.FC<EmployeeFormProps> = ({ employee, onEmployeeAdd, ha
     const handleSubmit = async (value: IEmployeesModel) => {
         const updatePayload = generatePayload(employee, value);
 
-        const formData = new FormData();
-        for (const element of Object.keys(updatePayload)) formData.append(element, updatePayload[element]);
-
         if (employee?.id) {
+            const formData = new FormData();
+            for (const element of Object.keys(updatePayload)) formData.append(element, updatePayload[element]);
             await employeeService
                 .updateEmployee(employee?.id, formData)
                 .then((response) => {
@@ -84,6 +83,8 @@ const EmployeeForm: React.FC<EmployeeFormProps> = ({ employee, onEmployeeAdd, ha
                 })
                 .catch((error: Error) => toast.error(error?.message));
         } else {
+            const formData = new FormData();
+            for (const element of Object.keys(value)) formData.append(element, value[element]);
             await employeeService
                 .createEmployee(formData)
                 .then((response) => {

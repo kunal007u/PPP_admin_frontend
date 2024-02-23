@@ -66,7 +66,7 @@ const CompanyForm: React.FC<CompanyFormProps> = ({ company, onCompanyAdd, handle
                 .catch((error: Error) => toast.error(error?.message));
         } else {
             await companyService
-                .createCompany(updatePayload)
+                .createCompany(value)
                 .then((response) => {
                     const { status, message } = response?.data;
                     if (status) {
