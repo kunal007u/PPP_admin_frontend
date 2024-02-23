@@ -9,7 +9,7 @@ import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { Routing } from '../../routes/routing';
 import { debounce } from 'lodash';
-import { handlePageDetailChange } from '../../utils/commonFunctions';
+import { TableRowsLoader, handlePageDetailChange } from '../../utils/commonFunctions';
 import { PageActions } from '../../shared/enums/table-page-actions';
 import TableFooter from '../../shared/components/TableFooter';
 import DialogForm from '../../shared/components/DialogForm';
@@ -19,6 +19,7 @@ import { IEmployeesModel } from '../../models/employee';
 import { AiOutlineDelete, AiOutlineEdit, AiOutlineEye } from 'react-icons/ai'
 import employeeService from '../../services/employee-service';
 import EmployeeForm from './EmployeeForm';
+import EmployeeDetail from './EmployeeDetail';
 
 interface IEmployeeFilter {
   search: string;
@@ -35,8 +36,10 @@ const Employee: React.FC = () => {
   const [employeeId, setEmployeeId] = React.useState(null);
   const [is_active, setIs_active] = React.useState(null);
   const [openDialog, setOpenDialog] = React.useState(false);
+  const [openEmployeeDialog, setOpenEmployeeDialog] = React.useState(false);
   const [openConfirmDialog, setOpenConfirmDialog] = React.useState(false);
   const [openConfirmDialogDelete, setOpenConfirmDialogDelete] = React.useState(false);
+  const [loader, setLoader] = React.useState(false);
 
   const handleDialogOpen = () => setOpenDialog(true);
   const handleDialogClose = () => setOpenDialog(false);
@@ -89,7 +92,11 @@ const Employee: React.FC = () => {
     };
   }, []);
 
+  console.log(loader);
+
+
   const getEmployees = async (filter: IEmployeeFilter) => {
+    setLoader(true)
     await employeeService
       .getAllEmployees(
         filter?.search ? filter?.search : '',
@@ -118,6 +125,7 @@ const Employee: React.FC = () => {
           };
           const customResponse = responseData.map(mapResponseToColumns);
           setEmployees(customResponse);
+          setLoader(false)
         } else {
           setEmployees([]);
         }
@@ -194,7 +202,10 @@ const Employee: React.FC = () => {
   };
 
   const handleViewClick = (id: number) => {
-    navigate(`${Routing.Employee}/${id}`)
+    // navigate(`${Routing.Employee}/${id}`)
+    setOpenEmployeeDialog(true)
+    setEmployeeId(id)
+
   };
 
   const debouncedResults = React.useMemo(() => {
@@ -329,52 +340,54 @@ const Employee: React.FC = () => {
               </TableRow>
             </TableHead>
             <TableBody>
-              {employees?.length > 0 ? (
-                employees?.map((employee: IEmployeesModel, index: number) => (
-                  <TableRow key={index} className="table-row" >
-                    <TableCell>{!pageRef.current ? index + 1 : index + 1 + ((pageRef.current.page - 1) * pageRef.current.limit)}</TableCell>
-                    <TableCell className='capitalize'>{employee?.name ?? ''}</TableCell>
-                    <TableCell>{employee?.phone ?? ''}</TableCell>
-                    <TableCell className='capitalize'>{employee?.designation_name ?? ''}</TableCell>
-                    <TableCell>{employee?.salary ?? ''}</TableCell>
-                    <TableCell className="text-center w-[230px]">
-                      <Switch
-                        className='mr-2'
-                        checked={employee?.is_active || false}
-                        onClick={() => handleActiveDeactiveEmployeeClick(employee)}
-                      />
-                      <IconButton
-                        size="medium"
-                        edge="start"
-                        disableFocusRipple
-                        onClick={() => handleEditClick(employee)}
-                      >
-                        <AiOutlineEdit color="#209563" />
-                      </IconButton>
-                      <IconButton
-                        size="medium"
-                        edge="start"
-                        disableFocusRipple
-                        onClick={() => handleDeleteClick(employee?.id)}
-                      >
-                        <AiOutlineDelete color="#c34a41" />
-                      </IconButton>
-                      <IconButton
-                        size="medium"
-                        edge="start"
-                        disableFocusRipple
-                        onClick={() => handleViewClick(employee?.id)}
-                      >
-                        <AiOutlineEye color="#6f7983" />
-                      </IconButton>
-                    </TableCell>
-                  </TableRow>
-                ))
-              ) : (
-                <TableRow>
-                  <TableCell colSpan={8} className="noRecordFound">No Data Found</TableCell>
-                </TableRow>
-              )}
+              {
+                loader ? <TableRowsLoader rowsNum={10} columnsNum={columns?.length} /> :
+                  employees?.length > 0 ? (
+                    employees?.map((employee: IEmployeesModel, index: number) => (
+                      <TableRow key={index} className="table-row" >
+                        <TableCell>{!pageRef.current ? index + 1 : index + 1 + ((pageRef.current.page - 1) * pageRef.current.limit)}</TableCell>
+                        <TableCell className='capitalize'>{employee?.name ?? ''}</TableCell>
+                        <TableCell>{employee?.phone ?? ''}</TableCell>
+                        <TableCell className='capitalize'>{employee?.designation_name ?? ''}</TableCell>
+                        <TableCell>{employee?.salary ?? ''}</TableCell>
+                        <TableCell className="text-center w-[230px]">
+                          <Switch
+                            className='mr-2'
+                            checked={employee?.is_active || false}
+                            onClick={() => handleActiveDeactiveEmployeeClick(employee)}
+                          />
+                          <IconButton
+                            size="medium"
+                            edge="start"
+                            disableFocusRipple
+                            onClick={() => handleEditClick(employee)}
+                          >
+                            <AiOutlineEdit color="#209563" />
+                          </IconButton>
+                          <IconButton
+                            size="medium"
+                            edge="start"
+                            disableFocusRipple
+                            onClick={() => handleDeleteClick(employee?.id)}
+                          >
+                            <AiOutlineDelete color="#c34a41" />
+                          </IconButton>
+                          <IconButton
+                            size="medium"
+                            edge="start"
+                            disableFocusRipple
+                            onClick={() => handleViewClick(employee?.id)}
+                          >
+                            <AiOutlineEye color="#6f7983" />
+                          </IconButton>
+                        </TableCell>
+                      </TableRow>
+                    ))
+                  ) : (
+                    <TableRow>
+                      <TableCell colSpan={8} className="noRecordFound">No Data Found</TableCell>
+                    </TableRow>
+                  )}
             </TableBody>
           </Table>
         </TableContainer>
@@ -410,9 +423,9 @@ const Employee: React.FC = () => {
         scroll='body'
         maxWidth="sm"
         paperProps={{
-          style:{
-            maxWidth:600,
-            width:600
+          style: {
+            maxWidth: 600,
+            width: 600
           }
         }}
         title={`${employeeRef.current?.id ? 'Update' : 'Add'} Employee`}
@@ -423,6 +436,26 @@ const Employee: React.FC = () => {
             employee={employeeRef.current}
             onEmployeeAdd={onEmployeeAdd}
             handleDialogClose={handleDialogClose}
+          />
+        }
+      />
+
+      <DialogForm
+        scroll='body'
+        maxWidth="sm"
+        paperProps={{
+          style: {
+            maxWidth: 600,
+            width: 600
+          }
+        }}
+        title={`Employee Details`}
+        openDialog={openEmployeeDialog}
+        handleDialogClose={() => setOpenEmployeeDialog(false)}
+        bodyContent={
+          <EmployeeDetail
+            setOpenEmployeeDialog={setOpenEmployeeDialog}
+            employeeId={employeeId}
           />
         }
       />

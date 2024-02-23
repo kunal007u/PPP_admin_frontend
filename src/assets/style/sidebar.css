@@ -24,7 +24,7 @@
 
 .main-navigation {
     padding: 0 10px;
-    height: calc(100vh - 122px);
+    height: 100%;
     overflow: scroll;
 }
 

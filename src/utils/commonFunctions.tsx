@@ -10,6 +10,39 @@ import { camelCase } from 'lodash';
 // import messages from "../shared/constants/messages";
 // import { toast } from "react-toastify";
 // import { adminLogout } from "../store/slices/authSlice";
+import { TableCell, TableRow, Skeleton } from '@mui/material';
+
+
+
+// table skeleton
+export const TableRowsLoader = ({ rowsNum = 5, columnsNum = 1 }) => {
+  const renderSkeletonCells = () => {
+    const skeletonCells: JSX.Element[] = [];
+    for (let i = 1; i < columnsNum; i++) {
+      skeletonCells.push(
+        <TableCell key={i} >
+          <Skeleton animation="wave" variant="text" />
+        </TableCell>
+      );
+    }
+    return skeletonCells;
+  };
+
+  return (
+    <>
+      {
+        [...Array(rowsNum)].map((_, index) => (
+          <TableRow key={index} >
+            <TableCell component={"th" as any} scope="row" >
+              <Skeleton animation="wave" variant="text" />
+            </TableCell>
+            {renderSkeletonCells()}
+          </TableRow>
+        ))
+      }
+    </>
+  );
+};
 
 export const stringIsNumber = (value) => isNaN(Number(value)) === false;
 

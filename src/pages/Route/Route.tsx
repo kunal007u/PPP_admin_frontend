@@ -7,7 +7,7 @@ import { Digits } from '../../shared/enums/digits';
 import { ORDER_BY_ASC, PAGINATION } from '../../shared/constants/pagination';
 import { toast } from 'react-toastify';
 import { debounce } from 'lodash';
-import { handlePageDetailChange } from '../../utils/commonFunctions';
+import { TableRowsLoader, handlePageDetailChange } from '../../utils/commonFunctions';
 import { PageActions } from '../../shared/enums/table-page-actions';
 import TableFooter from '../../shared/components/TableFooter';
 import DialogForm from '../../shared/components/DialogForm';
@@ -36,6 +36,7 @@ const Route: React.FC = () => {
     const [mapOpenDialog, setMapOpenDialog] = React.useState(false);
     const [openConfirmDialog, setOpenConfirmDialog] = React.useState(false);
     const [openConfirmDialogDelete, setOpenConfirmDialogDelete] = React.useState(false);
+    const [loader, setLoader] = React.useState(false);
 
     const handleDialogOpen = () => setOpenDialog(true);
     const handleDialogClose = () => setOpenDialog(false);
@@ -91,6 +92,7 @@ const Route: React.FC = () => {
     }, []);
 
     const getRoutes = async (filter: IRouteFilter) => {
+        setLoader(true)
         await routeService
             .getAllRoutes(
                 filter?.search ? filter?.search : '',
@@ -126,6 +128,7 @@ const Route: React.FC = () => {
                     };
                     const customResponse = responseData.map(mapResponseToColumns);
                     setRoutes(customResponse);
+                    setLoader(false)
                 } else {
                     setRoutes([]);
                 }
@@ -338,7 +341,8 @@ const Route: React.FC = () => {
                             </TableRow>
                         </TableHead>
                         <TableBody>
-                            {routes?.length > 0 ? (
+                            {loader ? <TableRowsLoader rowsNum={10} columnsNum={columns?.length} /> :
+                            routes?.length > 0 ? (
                                 routes?.map((route: IRouteModel, index: number) => (
                                     <TableRow key={index} className="table-row" >
                                         <TableCell>{!pageRef.current ? index + 1 : index + 1 + ((pageRef.current.page - 1) * pageRef.current.limit)}</TableCell>

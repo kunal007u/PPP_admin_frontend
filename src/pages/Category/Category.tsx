@@ -7,7 +7,7 @@ import { Digits } from '../../shared/enums/digits';
 import { ORDER_BY_ASC, PAGINATION } from '../../shared/constants/pagination';
 import { toast } from 'react-toastify';
 import { debounce } from 'lodash';
-import { handlePageDetailChange } from '../../utils/commonFunctions';
+import { TableRowsLoader, handlePageDetailChange } from '../../utils/commonFunctions';
 import { PageActions } from '../../shared/enums/table-page-actions';
 import TableFooter from '../../shared/components/TableFooter';
 import DialogForm from '../../shared/components/DialogForm';
@@ -34,6 +34,8 @@ const Category: React.FC = () => {
     const [openDialog, setOpenDialog] = React.useState(false);
     const [openConfirmDialog, setOpenConfirmDialog] = React.useState(false);
     const [openConfirmDialogDelete, setOpenConfirmDialogDelete] = React.useState(false);
+    const [loader, setLoader] = React.useState(false);
+
 
     const handleDialogOpen = () => setOpenDialog(true);
     const handleDialogClose = () => setOpenDialog(false);
@@ -75,6 +77,7 @@ const Category: React.FC = () => {
     }, []);
 
     const getCategories = async (filter: ICategoryFilter) => {
+        setLoader(true)
         await categoryService
             .getAllCategories(
                 filter?.search ? filter?.search : '',
@@ -86,6 +89,7 @@ const Category: React.FC = () => {
                     totalCountRef.current = response?.data?.data?.total;
                     const responseData = response?.data?.data?.results;
                     setCategories(responseData);
+                    setLoader(false)
                 } else {
                     setCategories([]);
                 }
@@ -293,26 +297,28 @@ const Category: React.FC = () => {
                             </TableRow>
                         </TableHead>
                         <TableBody>
-                            {categories?.length > 0 ? (
-                                categories?.map((category: ICategoryModel, index: number) => (
-                                    <TableRow key={index} className="table-row" >
-                                        <TableCell>{!pageRef.current ? index + 1 : index + 1 + ((pageRef.current.page - 1) * pageRef.current.limit)}</TableCell>
-                                        <TableCell className='capitalize'>{category?.category_name ?? ''}</TableCell>
-                                        <TableCell className="text-center w-[230px]">
-                                            <Switch
-                                                className='mr-2'
-                                                checked={category?.is_active || false}
-                                                onClick={() => handleActiveDeactiveCategoryClick(category)}
-                                            />
-                                            <IconButton
-                                                size="medium"
-                                                edge="start"
-                                                disableFocusRipple
-                                                onClick={() => handleEditClick(category)}
-                                            >
-                                                <AiOutlineEdit color="#209563" />
-                                            </IconButton>
-                                            {/* <IconButton
+                            {
+                                loader ? <TableRowsLoader rowsNum={10} columnsNum={columns?.length} /> :
+                                    categories?.length > 0 ? (
+                                        categories?.map((category: ICategoryModel, index: number) => (
+                                            <TableRow key={index} className="table-row" >
+                                                <TableCell>{!pageRef.current ? index + 1 : index + 1 + ((pageRef.current.page - 1) * pageRef.current.limit)}</TableCell>
+                                                <TableCell className='capitalize'>{category?.category_name ?? ''}</TableCell>
+                                                <TableCell className="text-center w-[230px]">
+                                                    <Switch
+                                                        className='mr-2'
+                                                        checked={category?.is_active || false}
+                                                        onClick={() => handleActiveDeactiveCategoryClick(category)}
+                                                    />
+                                                    <IconButton
+                                                        size="medium"
+                                                        edge="start"
+                                                        disableFocusRipple
+                                                        onClick={() => handleEditClick(category)}
+                                                    >
+                                                        <AiOutlineEdit color="#209563" />
+                                                    </IconButton>
+                                                    {/* <IconButton
                                                 size="medium"
                                                 edge="start"
                                                 disableFocusRipple
@@ -320,14 +326,14 @@ const Category: React.FC = () => {
                                             >
                                                 <AiOutlineDelete color="#c34a41" />
                                             </IconButton> */}
-                                        </TableCell>
-                                    </TableRow>
-                                ))
-                            ) : (
-                                <TableRow>
-                                    <TableCell colSpan={8} className="noRecordFound">No Data Found</TableCell>
-                                </TableRow>
-                            )}
+                                                </TableCell>
+                                            </TableRow>
+                                        ))
+                                    ) : (
+                                        <TableRow>
+                                            <TableCell colSpan={8} className="noRecordFound">No Data Found</TableCell>
+                                        </TableRow>
+                                    )}
                         </TableBody>
                     </Table>
                 </TableContainer>
