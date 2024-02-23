@@ -7,7 +7,7 @@ import { Digits } from '../../shared/enums/digits';
 import { ORDER_BY_ASC, PAGINATION } from '../../shared/constants/pagination';
 import { toast } from 'react-toastify';
 import { debounce } from 'lodash';
-import { handlePageDetailChange } from '../../utils/commonFunctions';
+import { TableRowsLoader, handlePageDetailChange } from '../../utils/commonFunctions';
 import { PageActions } from '../../shared/enums/table-page-actions';
 import TableFooter from '../../shared/components/TableFooter';
 import DialogForm from '../../shared/components/DialogForm';
@@ -34,6 +34,7 @@ const SubCategory: React.FC = () => {
     const [openDialog, setOpenDialog] = React.useState(false);
     const [openConfirmDialog, setOpenConfirmDialog] = React.useState(false);
     const [openConfirmDialogDelete, setOpenConfirmDialogDelete] = React.useState(false);
+    const [loader, setLoader] = React.useState(false);
 
     const handleDialogOpen = () => setOpenDialog(true);
     const handleDialogClose = () => setOpenDialog(false);
@@ -79,6 +80,7 @@ const SubCategory: React.FC = () => {
     }, []);
 
     const getSubCategories = async (filter: ISubCategoryFilter) => {
+        setLoader(true)
         await sub_categoryService
             .getAllSubCategories(
                 filter?.search ? filter?.search : '',
@@ -93,13 +95,14 @@ const SubCategory: React.FC = () => {
                         return {
                             id: res?.id,
                             sub_category_name: res?.sub_category_name ?? '',
-                            is_active: res?.is_active, 
+                            is_active: res?.is_active,
                             category: res?.category ? res?.category?.id : 0,
                             category_name: res?.category ? res?.category?.category_name : '',
                         };
                     };
                     const customResponse = responseData.map(mapResponseToColumns);
                     setSubCategories(customResponse);
+                    setLoader(false)
                 } else {
                     setSubCategories([]);
                 }
@@ -307,27 +310,29 @@ const SubCategory: React.FC = () => {
                             </TableRow>
                         </TableHead>
                         <TableBody>
-                            {subcategories?.length > 0 ? (
-                                subcategories?.map((subCategory: ISubCategoryModel, index: number) => (
-                                    <TableRow key={index} className="table-row" >
-                                        <TableCell>{!pageRef.current ? index + 1 : index + 1 + ((pageRef.current.page - 1) * pageRef.current.limit)}</TableCell>
-                                        <TableCell className='capitalize'>{subCategory?.sub_category_name ?? ''}</TableCell>
-                                        <TableCell className='capitalize'>{subCategory?.category_name ?? ''}</TableCell>
-                                        <TableCell className="text-center w-[230px]">
-                                            <Switch
-                                                className='mr-2'
-                                                checked={subCategory?.is_active || false}
-                                                onClick={() => handleActiveDeactiveSubCategoryClick(subCategory)}
-                                            />
-                                            <IconButton
-                                                size="medium"
-                                                edge="start"
-                                                disableFocusRipple
-                                                onClick={() => handleEditClick(subCategory)}
-                                            >
-                                                <AiOutlineEdit color="#209563" />
-                                            </IconButton>
-                                            {/* <IconButton
+                            {
+                                loader ? <TableRowsLoader rowsNum={10} columnsNum={columns?.length} /> :
+                                    subcategories?.length > 0 ? (
+                                        subcategories?.map((subCategory: ISubCategoryModel, index: number) => (
+                                            <TableRow key={index} className="table-row" >
+                                                <TableCell>{!pageRef.current ? index + 1 : index + 1 + ((pageRef.current.page - 1) * pageRef.current.limit)}</TableCell>
+                                                <TableCell className='capitalize'>{subCategory?.sub_category_name ?? ''}</TableCell>
+                                                <TableCell className='capitalize'>{subCategory?.category_name ?? ''}</TableCell>
+                                                <TableCell className="text-center w-[230px]">
+                                                    <Switch
+                                                        className='mr-2'
+                                                        checked={subCategory?.is_active || false}
+                                                        onClick={() => handleActiveDeactiveSubCategoryClick(subCategory)}
+                                                    />
+                                                    <IconButton
+                                                        size="medium"
+                                                        edge="start"
+                                                        disableFocusRipple
+                                                        onClick={() => handleEditClick(subCategory)}
+                                                    >
+                                                        <AiOutlineEdit color="#209563" />
+                                                    </IconButton>
+                                                    {/* <IconButton
                                                 size="medium"
                                                 edge="start"
                                                 disableFocusRipple
@@ -335,14 +340,14 @@ const SubCategory: React.FC = () => {
                                             >
                                                 <AiOutlineDelete color="#c34a41" />
                                             </IconButton> */}
-                                        </TableCell>
-                                    </TableRow>
-                                ))
-                            ) : (
-                                <TableRow>
-                                    <TableCell colSpan={8} className="noRecordFound">No Data Found</TableCell>
-                                </TableRow>
-                            )}
+                                                </TableCell>
+                                            </TableRow>
+                                        ))
+                                    ) : (
+                                        <TableRow>
+                                            <TableCell colSpan={8} className="noRecordFound">No Data Found</TableCell>
+                                        </TableRow>
+                                    )}
                         </TableBody>
                     </Table>
                 </TableContainer>

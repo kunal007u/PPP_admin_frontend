@@ -7,17 +7,18 @@ import { Box, Button } from '@mui/material';
 import '../../assets/style/employeeDetail.css'
 import { SlLocationPin } from "react-icons/sl";
 import { DateUTCToLocalDateString } from '../../utils/dateFormat';
+import images from '../../assets/images';
 
 
 type ParamsType = {
     id?: string;
 };
 
-const EmployeeDetail = () => {
+const EmployeeDetail = ({ setOpenEmployeeDialog, employeeId }) => {
     const navigate = useNavigate();
     const { id }: ParamsType = useParams();
     const [employee, setEmployee] = React.useState(null);
-    console.log("🚀 ~ EmployeeDetail ~ employee:", employee)
+    console.log("🚀 ~ EmployeeDetail ~ employee:", employeeId)
     const [openConfirmDialog, setOpenConfirmDialog] = React.useState(false);
 
     const handleConfirmDialogOpen = () => setOpenConfirmDialog(true);
@@ -31,7 +32,7 @@ const EmployeeDetail = () => {
 
     const getEmployeeById = async () => {
         await employeeService
-            .getEmployeeById(+id)
+            .getEmployeeById(+employeeId)
             .then((response) => {
                 const { status } = response?.data;
                 if (status) {
@@ -67,54 +68,35 @@ const EmployeeDetail = () => {
     }
 
     return (
-        <section>
+        <section className='p-3'>
+            <Box className="white-box p-5 rounded-xl bg-white">
+                <div className="employee-detail-card">
+                    <div className="employee-profile-img">
+                        <img src={employee?.photo ?? images?.ProfileBg} alt="profile-img" />
+                    </div>
 
-            <div className='flex justify-between items-center w-full mb-4'>
-                <p className='text-2xl'>Employee Detail</p>
-                <Button variant="contained" color='primary' className='text-white outlinedBtn' onClick={() => navigate(-1)}>
-                    Back
-                </Button>
-            </div>
-
-            <div className="flex-container">
-
-                <Box className="white-box p-5 rounded-xl bg-white">
-                    <div className="employee-detail-card">
-                        <div className="employee-profile-img">
-                            <img src={employee?.photo} alt="profile-img" />
-                        </div>
-
-                        <div className="employee-detail-content">
-                            <h2>{employee?.name ? employee?.name : 'Not Available'}</h2>
-                            <p>{employee?.designation.designation_name ? employee?.designation.designation_name : 'Not Available'}</p>
-                            <div className="location-detail mt-5 flex align-top gap-2">
-                                <SlLocationPin className='pin-icon' />
-                                <h6>{employee?.address ? employee?.address : 'Not Available'}</h6>
-                            </div>
+                    <div className="employee-detail-content">
+                        <h2>{employee?.name ?? 'Not Available'}</h2>
+                        <p>{employee?.designation?.designation_name ?? 'Not Available'}</p>
+                        <div className="location-detail mt-5 flex align-top gap-2">
+                            <SlLocationPin className='pin-icon' />
+                            <h6>{employee?.address ?? 'Not Available'}</h6>
                         </div>
                     </div>
-                </Box>
+                </div>
+            </Box>
 
-                <Box className="white-box p-5 rounded-xl bg-white">
-                    <div className="employee-document-detail-card">
-                        <table>
-                            <tr><td><b>Joining Date</b></td><td className='px-2'>:</td><td>{DateUTCToLocalDateString(employee?.joining_date)}</td></tr>
-                            <tr><td><b>Mobile Number</b></td><td className='px-2'>:</td><td>{employee?.phone}</td></tr>
-                            <tr><td><b>Addhar Number</b></td><td className='px-2'>:</td><td>{employee?.aadhar_card_number}</td></tr>
-                            <tr><td><b>Pan Number</b></td><td className='px-2'>:</td><td>{employee?.pan_card_number}</td></tr>
-                            <tr><td><b>Salary</b></td><td className='px-2'>:</td><td>{employee?.salary}</td></tr>
-                        </table>
-                    </div>
-                </Box>
-
-                <Box className="white-box p-5 rounded-xl bg-white col-span-2">
-                    <div className="employee-detail-card">
-
-                    </div>
-                </Box>
-
-            </div>
-
+            <Box className="white-box p-5 rounded-xl bg-white mt-3">
+                <div className="employee-document-detail-card">
+                    <table>
+                        <tr><td><b>Joining Date</b></td><td className='px-2'>:</td><td>{DateUTCToLocalDateString(employee?.joining_date) ?? 'not available'}</td></tr>
+                        <tr><td><b>Mobile Number</b></td><td className='px-2'>:</td><td>{employee?.phone ?? 'Not Available'}</td></tr>
+                        <tr><td><b>Addhar Number</b></td><td className='px-2'>:</td><td>{employee?.aadhar_card_number ?? 'Not Available'}</td></tr>
+                        <tr><td><b>Pan Number</b></td><td className='px-2'>:</td><td>{employee?.pan_card_number ?? 'Not Available'}</td></tr>
+                        <tr><td><b>Salary</b></td><td className='px-2'>:</td><td>{employee?.salary ?? 'Not Available'}</td></tr>
+                    </table>
+                </div>
+            </Box>
 
         </section >
     )

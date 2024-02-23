@@ -7,7 +7,7 @@ import { Digits } from '../../shared/enums/digits';
 import { ORDER_BY_ASC, PAGINATION } from '../../shared/constants/pagination';
 import { toast } from 'react-toastify';
 import { debounce } from 'lodash';
-import { handlePageDetailChange } from '../../utils/commonFunctions';
+import { TableRowsLoader, handlePageDetailChange } from '../../utils/commonFunctions';
 import { PageActions } from '../../shared/enums/table-page-actions';
 import TableFooter from '../../shared/components/TableFooter';
 import DialogForm from '../../shared/components/DialogForm';
@@ -34,6 +34,7 @@ const Product: React.FC = () => {
     const [openDialog, setOpenDialog] = React.useState(false);
     const [openConfirmDialog, setOpenConfirmDialog] = React.useState(false);
     const [openConfirmDialogDelete, setOpenConfirmDialogDelete] = React.useState(false);
+    const [loader, setLoader] = React.useState(false);
 
     const handleDialogOpen = () => setOpenDialog(true);
     const handleDialogClose = () => setOpenDialog(false);
@@ -87,6 +88,7 @@ const Product: React.FC = () => {
     }, []);
 
     const getProducts = async (filter: IProductFilter) => {
+        setLoader(true)
         await productService
             .getAllProducts(
                 filter?.search ? filter?.search : '',
@@ -110,6 +112,7 @@ const Product: React.FC = () => {
                     };
                     const customResponse = responseData.map(mapResponseToColumns);
                     setProducts(customResponse);
+                    setLoader(false)
                 } else {
                     setProducts([]);
                 }
@@ -317,44 +320,45 @@ const Product: React.FC = () => {
                             </TableRow>
                         </TableHead>
                         <TableBody>
-                            {products?.length > 0 ? (
-                                products?.map((product: IProductModel, index: number) => (
-                                    <TableRow key={index} className="table-row" >
-                                        <TableCell>{!pageRef.current ? index + 1 : index + 1 + ((pageRef.current.page - 1) * pageRef.current.limit)}</TableCell>
-                                        <TableCell className='capitalize'>{product?.product_name ?? ''}</TableCell>
-                                        <TableCell className='capitalize'>{product?.company_name ?? ''}</TableCell>
-                                        <TableCell className='capitalize'>{product?.price ?? ''}</TableCell>
-                                        <TableCell className='capitalize'>{product?.description ?? ''}</TableCell>
-                                        <TableCell className="text-center w-[230px]">
-                                            <Switch
-                                                className='mr-2'
-                                                checked={product?.is_active || false}
-                                                onClick={() => handleActiveDeactiveProductClick(product)}
-                                            />
-                                            <IconButton
-                                                size="medium"
-                                                edge="start"
-                                                disableFocusRipple
-                                                onClick={() => handleEditClick(product)}
-                                            >
-                                                <AiOutlineEdit color="#209563" />
-                                            </IconButton>
-                                            <IconButton
-                                                size="medium"
-                                                edge="start"
-                                                disableFocusRipple
-                                                onClick={() => handleDeleteClick(product?.id)}
-                                            >
-                                                <AiOutlineDelete color="#c34a41" />
-                                            </IconButton>
-                                        </TableCell>
+                            {loader ? <TableRowsLoader rowsNum={10} columnsNum={columns?.length} /> :
+                                products?.length > 0 ? (
+                                    products?.map((product: IProductModel, index: number) => (
+                                        <TableRow key={index} className="table-row" >
+                                            <TableCell>{!pageRef.current ? index + 1 : index + 1 + ((pageRef.current.page - 1) * pageRef.current.limit)}</TableCell>
+                                            <TableCell className='capitalize'>{product?.product_name ?? ''}</TableCell>
+                                            <TableCell className='capitalize'>{product?.company_name ?? ''}</TableCell>
+                                            <TableCell className='capitalize'>{product?.price ?? ''}</TableCell>
+                                            <TableCell className='capitalize'>{product?.description ?? ''}</TableCell>
+                                            <TableCell className="text-center w-[230px]">
+                                                <Switch
+                                                    className='mr-2'
+                                                    checked={product?.is_active || false}
+                                                    onClick={() => handleActiveDeactiveProductClick(product)}
+                                                />
+                                                <IconButton
+                                                    size="medium"
+                                                    edge="start"
+                                                    disableFocusRipple
+                                                    onClick={() => handleEditClick(product)}
+                                                >
+                                                    <AiOutlineEdit color="#209563" />
+                                                </IconButton>
+                                                <IconButton
+                                                    size="medium"
+                                                    edge="start"
+                                                    disableFocusRipple
+                                                    onClick={() => handleDeleteClick(product?.id)}
+                                                >
+                                                    <AiOutlineDelete color="#c34a41" />
+                                                </IconButton>
+                                            </TableCell>
+                                        </TableRow>
+                                    ))
+                                ) : (
+                                    <TableRow>
+                                        <TableCell colSpan={8} className="noRecordFound">No Data Found</TableCell>
                                     </TableRow>
-                                ))
-                            ) : (
-                                <TableRow>
-                                    <TableCell colSpan={8} className="noRecordFound">No Data Found</TableCell>
-                                </TableRow>
-                            )}
+                                )}
                         </TableBody>
                     </Table>
                 </TableContainer>

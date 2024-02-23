@@ -7,4 +7,5 @@ export default {
     IcLoginBg: require('./Login-Bg.jpeg'),
     IcLogo: require('./ppp_logo.svg').default,
     IcLogoName: require('./purna_paper_product.svg').default,
+    ProfileBg: require('./profile-bg.png'),
 };

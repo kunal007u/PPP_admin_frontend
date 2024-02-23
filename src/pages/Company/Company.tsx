@@ -7,7 +7,7 @@ import { Digits } from '../../shared/enums/digits';
 import { ORDER_BY_ASC, PAGINATION } from '../../shared/constants/pagination';
 import { toast } from 'react-toastify';
 import { debounce } from 'lodash';
-import { handlePageDetailChange } from '../../utils/commonFunctions';
+import { TableRowsLoader, handlePageDetailChange } from '../../utils/commonFunctions';
 import { PageActions } from '../../shared/enums/table-page-actions';
 import TableFooter from '../../shared/components/TableFooter';
 import DialogForm from '../../shared/components/DialogForm';
@@ -34,6 +34,7 @@ const Company: React.FC = () => {
     const [openDialog, setOpenDialog] = React.useState(false);
     const [openConfirmDialog, setOpenConfirmDialog] = React.useState(false);
     const [openConfirmDialogDelete, setOpenConfirmDialogDelete] = React.useState(false);
+    const [loader, setLoader] = React.useState(false);
 
     const handleDialogOpen = () => setOpenDialog(true);
     const handleDialogClose = () => setOpenDialog(false);
@@ -79,6 +80,7 @@ const Company: React.FC = () => {
     }, []);
 
     const getCompanies = async (filter: ICompanyFilter) => {
+        setLoader(true)
         await companyService
             .getAllCompanies(
                 filter?.search ? filter?.search : '',
@@ -100,6 +102,7 @@ const Company: React.FC = () => {
                     };
                     const customResponse = responseData.map(mapResponseToColumns);
                     setCompanies(customResponse);
+                    setLoader(false)
                 } else {
                     setCompanies([]);
                 }
@@ -307,7 +310,9 @@ const Company: React.FC = () => {
                             </TableRow>
                         </TableHead>
                         <TableBody>
-                            {companies?.length > 0 ? (
+                            {
+                            loader ? <TableRowsLoader rowsNum={10} columnsNum={columns?.length} /> :
+                            companies?.length > 0 ? (
                                 companies?.map((company: ICompanyModel, index: number) => (
                                     <TableRow key={index} className="table-row" >
                                         <TableCell>{!pageRef.current ? index + 1 : index + 1 + ((pageRef.current.page - 1) * pageRef.current.limit)}</TableCell>
