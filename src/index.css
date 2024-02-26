@@ -10,9 +10,10 @@
 }
 
 aside{
-    width: 250px;
+    min-width: 250px !important;
+    width: 250px !important;
     height: 100vh;
-    transition: width 0.3s linear;
+    transition: all 0.2s linear;
     overflow: auto;
 }
 
@@ -23,7 +24,7 @@ aside::-webkit-scrollbar{
 .right-side-component{
     height: 100vh;
     width: calc(100vw - 250px);
-    transition: width 0.3s linear;
+    transition: width 0.2s linear;
     padding: 20px;
     overflow: auto;
 }
@@ -34,7 +35,8 @@ aside::-webkit-scrollbar{
 }
 
 .hide-sidebar .main-layout aside{
-    width: 70px;
+    min-width: 70px !important;
+    width: 70px !important;
 }
 
 .rounded-logo-container{

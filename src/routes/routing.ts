@@ -11,6 +11,7 @@ export const Routing = {
   EmployeeDetail: `${PATH_PREFIX}/employee/:id?`,
   
   Orders: `${PATH_PREFIX}/orders`,
+  OrderDetails: `${PATH_PREFIX}/orders/:id?`,
   Shop: `${PATH_PREFIX}/shop`,
   Route: `${PATH_PREFIX}/route`,
   Product: `${PATH_PREFIX}/product`,

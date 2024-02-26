@@ -11,3 +11,8 @@ export enum ProviderStatus {
   Declined = "declined",
   Blocked = "blocked",
 }
+
+export enum OrderStatus {
+  Pending = "pending",
+  Success = "success",
+}

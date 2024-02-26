@@ -5,9 +5,7 @@ import { FormikInput } from '../../shared/formik-fields';
 import { IColumn, Pagination } from '../../models/base-type';
 import { Digits } from '../../shared/enums/digits';
 import { ORDER_BY_ASC, PAGINATION } from '../../shared/constants/pagination';
-import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
-import { Routing } from '../../routes/routing';
 import { debounce } from 'lodash';
 import { TableRowsLoader, handlePageDetailChange } from '../../utils/commonFunctions';
 import { PageActions } from '../../shared/enums/table-page-actions';
@@ -30,7 +28,6 @@ const Employee: React.FC = () => {
   const pageRef = React.useRef<Pagination>(PAGINATION);
   const formRef = React.useRef(null);
   const employeeRef = React.useRef<IEmployeesModel>(null);
-  const navigate = useNavigate();
 
   const [employees, setEmployees] = React.useState([]);
   const [employeeId, setEmployeeId] = React.useState(null);
@@ -201,11 +198,9 @@ const Employee: React.FC = () => {
       .catch((error: Error) => toast.error(error?.message));
   };
 
-  const handleViewClick = (id: number) => {
-    // navigate(`${Routing.Employee}/${id}`)
+  const handleViewClick = (employee: IEmployeesModel) => {
+    employeeRef.current = employee;
     setOpenEmployeeDialog(true)
-    setEmployeeId(id)
-
   };
 
   const debouncedResults = React.useMemo(() => {
@@ -376,7 +371,7 @@ const Employee: React.FC = () => {
                             size="medium"
                             edge="start"
                             disableFocusRipple
-                            onClick={() => handleViewClick(employee?.id)}
+                            onClick={() => handleViewClick(employee)}
                           >
                             <AiOutlineEye color="#6f7983" />
                           </IconButton>
@@ -453,10 +448,7 @@ const Employee: React.FC = () => {
         openDialog={openEmployeeDialog}
         handleDialogClose={() => setOpenEmployeeDialog(false)}
         bodyContent={
-          <EmployeeDetail
-            setOpenEmployeeDialog={setOpenEmployeeDialog}
-            employeeId={employeeId}
-          />
+          <EmployeeDetail employee={employeeRef.current} />
         }
       />
 

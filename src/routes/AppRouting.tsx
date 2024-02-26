@@ -15,6 +15,7 @@ const Dashboard = lazy(() => import("../pages/Dashboard/Dashboard"));
 const Employee = lazy(() => import("../pages/Employee/Employee"));
 const EmployeeDetail = lazy(() => import("../pages/Employee/EmployeeDetail"));
 const Orders = lazy(() => import("../pages/Orders/Orders"));
+const OrderDetails = lazy(() => import("../pages/Orders/OrderDetails"));
 const Shop = lazy(() => import("../pages/Shop/Shop"));
 const Route = lazy(() => import("../pages/Route/Route"));
 const Product = lazy(() => import("../pages/Product/Product"));
@@ -59,6 +60,10 @@ const routes = createBrowserRouter([
   {
     path: Routing.Orders,
     element: <MainLayout>{privateRoute(Orders)}</MainLayout>,
+  },
+  {
+    path: Routing.OrderDetails,
+    element: <MainLayout>{privateRoute(OrderDetails)}</MainLayout>,
   },
   {
     path: Routing.Shop,
