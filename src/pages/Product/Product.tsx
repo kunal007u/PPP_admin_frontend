@@ -88,7 +88,7 @@ const Product: React.FC = () => {
     }, []);
 
     const getProducts = async (filter: IProductFilter) => {
-        setLoader(true)
+        setLoader(true);
         await productService
             .getAllProducts(
                 filter?.search ? filter?.search : '',
@@ -97,6 +97,7 @@ const Product: React.FC = () => {
             .then((response) => {
                 const { status } = response?.data;
                 if (status) {
+                    setLoader(false)
                     totalCountRef.current = response?.data?.data?.total;
                     const responseData = response?.data?.data?.results;
                     const mapResponseToColumns = (res) => {
@@ -112,7 +113,6 @@ const Product: React.FC = () => {
                     };
                     const customResponse = responseData.map(mapResponseToColumns);
                     setProducts(customResponse);
-                    setLoader(false)
                 } else {
                     setProducts([]);
                 }

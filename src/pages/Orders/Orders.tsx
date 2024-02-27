@@ -7,7 +7,7 @@ import { Digits } from '../../shared/enums/digits';
 import { ORDER_BY_ASC, PAGINATION } from '../../shared/constants/pagination';
 import { toast } from 'react-toastify';
 import { debounce } from 'lodash';
-import { handlePageDetailChange } from '../../utils/commonFunctions';
+import { TableRowsLoader, handlePageDetailChange } from '../../utils/commonFunctions';
 import { PageActions } from '../../shared/enums/table-page-actions';
 import TableFooter from '../../shared/components/TableFooter';
 import { AiOutlineEye } from 'react-icons/ai'
@@ -28,6 +28,7 @@ const Orders: React.FC = () => {
     const navigate = useNavigate();
 
     const [orders, setOrders] = React.useState([]);
+    const [loader, setLoader] = React.useState(false);
 
     const initialState: IOrderFilter = {
         search: '',
@@ -74,14 +75,16 @@ const Orders: React.FC = () => {
     }, []);
 
     const getOrders = async (filter: IOrderFilter) => {
+        setLoader(true);
         await orderService
-            .getAllOrders(
-                filter?.search ? filter?.search : '',
+        .getAllOrders(
+            filter?.search ? filter?.search : '',
                 pageRef.current ? pageRef.current : null
             )
             .then((response) => {
                 const { status } = response?.data;
                 if (status) {
+                    setLoader(false);
                     totalCountRef.current = response?.data?.data?.total;
                     const responseData = response?.data?.data?.results;
                     const mapResponseToColumns = (res) => {
@@ -239,7 +242,7 @@ const Orders: React.FC = () => {
                             </TableRow>
                         </TableHead>
                         <TableBody>
-                            {orders?.length > 0 ? (
+                            {loader ? <TableRowsLoader rowsNum={10} columnsNum={columns?.length} /> : orders?.length > 0 ? (
                                 orders?.map((order: IOrderModel, index: number) => (
                                     <TableRow key={index} className="table-row" >
                                         <TableCell>{!pageRef.current ? index + 1 : index + 1 + ((pageRef.current.page - 1) * pageRef.current.limit)}</TableCell>

@@ -13,7 +13,6 @@ const ForgotPassword = lazy(() => import("../pages/Account/ForgotPassword"));
 
 const Dashboard = lazy(() => import("../pages/Dashboard/Dashboard"));
 const Employee = lazy(() => import("../pages/Employee/Employee"));
-const EmployeeDetail = lazy(() => import("../pages/Employee/EmployeeDetail"));
 const Orders = lazy(() => import("../pages/Orders/Orders"));
 const OrderDetails = lazy(() => import("../pages/Orders/OrderDetails"));
 const Shop = lazy(() => import("../pages/Shop/Shop"));
@@ -52,10 +51,6 @@ const routes = createBrowserRouter([
   {
     path: Routing.Employee,
     element: <MainLayout>{privateRoute(Employee)}</MainLayout>,
-  },
-  {
-    path: Routing.EmployeeDetail,
-    element: <MainLayout>{privateRoute(EmployeeDetail)}</MainLayout>,
   },
   {
     path: Routing.Orders,

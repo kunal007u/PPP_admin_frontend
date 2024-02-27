@@ -8,8 +8,6 @@ export const Routing = {
   Dashboard: `${PATH_PREFIX}/dashboard`,
 
   Employee: `${PATH_PREFIX}/employee`,
-  EmployeeDetail: `${PATH_PREFIX}/employee/:id?`,
-  
   Orders: `${PATH_PREFIX}/orders`,
   OrderDetails: `${PATH_PREFIX}/orders/:id?`,
   Shop: `${PATH_PREFIX}/shop`,

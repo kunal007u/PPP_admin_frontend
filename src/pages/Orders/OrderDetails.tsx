@@ -5,6 +5,7 @@ import React from 'react';
 import orderService from '../../services/order-service';
 import { toast } from 'react-toastify';
 import { IOrderModel, IOrderProductModel } from '../../models/order';
+import { TableRowsLoader } from '../../utils/commonFunctions';
 
 type ParamsType = {
     id?: string;
@@ -16,6 +17,7 @@ const OrderDetails = () => {
 
     const [orders, setOrders] = React.useState(null);
     const [orderProducts, setOrderProducts] = React.useState([]);
+    const [loader, setLoader] = React.useState(false);
 
     const columns: Array<IColumn> = React.useMemo(
         () => [
@@ -53,11 +55,13 @@ const OrderDetails = () => {
     }, []);
 
     const getOrders = async () => {
+        setLoader(true);
         await orderService
-            .getOrderById(+id)
-            .then((response) => {
-                const { status } = response?.data;
-                if (status) {
+        .getOrderById(+id)
+        .then((response) => {
+            const { status } = response?.data;
+            if (status) {
+                    setLoader(false);
                     const responseData = response?.data?.data;
                     setOrders(responseData);
                     setOrderProducts(responseData?.order_products);
@@ -100,7 +104,7 @@ const OrderDetails = () => {
                             </TableRow>
                         </TableHead>
                         <TableBody>
-                            {orderProducts?.length > 0 ? (
+                            {loader ? <TableRowsLoader rowsNum={10} columnsNum={columns?.length} /> : orderProducts?.length > 0 ? (
                                 orderProducts?.map((orderProduct: IOrderProductModel, index: number) => (
                                     <TableRow key={index} className="table-row" >
                                         <TableCell>{index + 1}</TableCell>

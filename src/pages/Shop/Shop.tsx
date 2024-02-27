@@ -7,7 +7,7 @@ import { Digits } from '../../shared/enums/digits';
 import { ORDER_BY_ASC, PAGINATION } from '../../shared/constants/pagination';
 import { toast } from 'react-toastify';
 import { debounce } from 'lodash';
-import { handlePageDetailChange } from '../../utils/commonFunctions';
+import { TableRowsLoader, handlePageDetailChange } from '../../utils/commonFunctions';
 import { PageActions } from '../../shared/enums/table-page-actions';
 import TableFooter from '../../shared/components/TableFooter';
 import DialogForm from '../../shared/components/DialogForm';
@@ -35,6 +35,7 @@ const Shop: React.FC = () => {
     const [mapOpenDialog, setMapOpenDialog] = React.useState(false);
     const [openConfirmDialog, setOpenConfirmDialog] = React.useState(false);
     const [openConfirmDialogDelete, setOpenConfirmDialogDelete] = React.useState(false);
+    const [loader, setLoader] = React.useState(false);
 
     const handleDialogOpen = () => setOpenDialog(true);
     const handleDialogClose = () => setOpenDialog(false);
@@ -98,6 +99,7 @@ const Shop: React.FC = () => {
     }, []);
 
     const getShops = async (filter: IShopFilter) => {
+        setLoader(true);
         await shopService
             .getAllShops(
                 filter?.search ? filter?.search : '',
@@ -106,6 +108,7 @@ const Shop: React.FC = () => {
             .then((response) => {
                 const { status } = response?.data;
                 if (status) {
+                    setLoader(false);
                     totalCountRef.current = response?.data?.data?.total;
                     const responseData = response?.data?.data?.results;
                     const mapResponseToColumns = (res) => {
@@ -120,9 +123,9 @@ const Shop: React.FC = () => {
                             long: res?.long ?? '',
                             is_active: res?.is_active,
                             route: res?.route ? res?.route?.id : null,
-                            route_name: res?.route ? res?.route?.route_name:  '',
+                            route_name: res?.route ? res?.route?.route_name : '',
                             salesman: res?.salesman ? res?.salesman?.id : null,
-                            salesman_name: res?.salesman ? res?.salesman?.name :  '',
+                            salesman_name: res?.salesman ? res?.salesman?.name : '',
                             target: res?.target ?? null,
                         };
                     };
@@ -340,7 +343,7 @@ const Shop: React.FC = () => {
                             </TableRow>
                         </TableHead>
                         <TableBody>
-                            {shops?.length > 0 ? (
+                            {loader ? <TableRowsLoader rowsNum={10} columnsNum={columns?.length} /> : shops?.length > 0 ? (
                                 shops?.map((shop: IShopModel, index: number) => (
                                     <TableRow key={index} className="table-row" >
                                         <TableCell>{!pageRef.current ? index + 1 : index + 1 + ((pageRef.current.page - 1) * pageRef.current.limit)}</TableCell>

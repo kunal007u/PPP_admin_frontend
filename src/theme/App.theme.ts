@@ -8,7 +8,7 @@ let portalTheme = createTheme({
         },
         primary: {
             main: '#165496',
-            dark: '#c45227',
+            // dark: '#c45227',
             // light: '#de6031',
         },
         secondary: {
@@ -817,6 +817,9 @@ portalTheme = createTheme(portalTheme, {
                     maxWidth: 1400,
                     width: 1400,
                 },
+                backdrop: {
+                    backdropFilter: 'blur(3px)',
+                },
             },
         },
 
@@ -900,7 +903,7 @@ portalTheme = createTheme(portalTheme, {
         MuiBackdrop: {
             styleOverrides: {
                 root: {
-                   backdropFilter: 'blur(3px)',
+                    // backdropFilter: 'blur(3px)',
                 },
             },
         },
