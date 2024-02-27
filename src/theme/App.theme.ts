@@ -233,7 +233,7 @@ portalTheme = createTheme(portalTheme, {
                     // paddingTop: 13,
                     // paddingBottom: 13,
                     // paddingLeft: 13,
-                    padding: 13,
+                    padding: 10,
                     // height: 24,
                     textAlign: 'left',
                 },
@@ -261,6 +261,9 @@ portalTheme = createTheme(portalTheme, {
                     paddingLeft: 15,
                     paddingRight: 15,
                     boxShadow: 'none!important',
+                    '&.Mui-disabled': {
+                        backgroundColor: `${[portalTheme.palette.secondary.dark]} !important`,
+                    },
                 },
                 containedSizeSmall: {
                     fontSize: 12,
@@ -327,6 +330,14 @@ portalTheme = createTheme(portalTheme, {
                     borderRadius: 50,
                     '&:hover': {
                         borderColor: [portalTheme.palette.primary.main],
+                        backgroundColor: [portalTheme.palette.common.white],
+                    },
+                },
+                containedSecondary: {
+                    backgroundColor: `${[portalTheme.palette.secondary.main]} !important`,
+                    borderRadius: 50,
+                    '&:hover': {
+                        borderColor: [portalTheme.palette.secondary.main],
                         backgroundColor: [portalTheme.palette.common.white],
                     },
                 },

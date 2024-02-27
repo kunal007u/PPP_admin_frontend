@@ -1,6 +1,6 @@
 import React from 'react';
 import { toast } from 'react-toastify';
-import { Field, FieldArray, Formik } from 'formik';
+import { ErrorMessage, Field, FieldArray, Formik } from 'formik';
 import { Button, DialogActions, DialogContent, Grid } from '@mui/material';
 import { FormikInput, FormikSelect } from '../../shared/formik-fields';
 import { generatePayload } from '../../utils/commonFunctions';
@@ -13,6 +13,7 @@ import { MdDeleteForever } from 'react-icons/md';
 import { FaPlusCircle } from 'react-icons/fa';
 import { ICategoryModel } from '../../models/category';
 import categoryService from '../../services/category-service';
+import { ShopValidationSchema } from '../../validation/shop';
 
 interface ShopFormProps {
     shop: IShopModel;
@@ -27,7 +28,12 @@ const ShopForm: React.FC<ShopFormProps> = ({ shop, onShopAdd, handleDialogClose 
 
     const initialState: IShopModel = {
         id: null,
-        target: null,
+        target: [
+            {
+                target: '',
+                category: 0,
+            }
+        ],
         shop_name: '',
         address: '',
         phone: '',
@@ -98,40 +104,39 @@ const ShopForm: React.FC<ShopFormProps> = ({ shop, onShopAdd, handleDialogClose 
     };
 
     const handleSubmit = async (value: IShopModel) => {
-        console.log("🚀 ~ handleSubmit ~ value:", value)
-        // const updatePayload = generatePayload(shop, value);
-        // if (shop?.id) {
-        //     await shopService
-        //         .updateShop(shop?.id, updatePayload)
-        //         .then((response) => {
-        //             const { status, message } = response?.data;
-        //             if (status) {
-        //                 onShopAdd();
-        //                 handleDialogClose();
-        //                 toast.success(message);
-        //             }
-        //         })
-        //         .catch((error: Error) => toast.error(error?.message));
-        // } else {
-        //     await shopService
-        //         .createShop(value)
-        //         .then((response) => {
-        //             const { status, message } = response?.data;
-        //             if (status) {
-        //                 onShopAdd();
-        //                 handleDialogClose();
-        //                 toast.success(message);
-        //             }
-        //         })
-        //         .catch((error: Error) => toast.error(error?.message));
-        // }
+        const updatePayload = generatePayload(shop, value);
+        if (shop?.id) {
+            await shopService
+                .updateShop(shop?.id, updatePayload)
+                .then((response) => {
+                    const { status, message } = response?.data;
+                    if (status) {
+                        onShopAdd();
+                        handleDialogClose();
+                        toast.success(message);
+                    }
+                })
+                .catch((error: Error) => toast.error(error?.message));
+        } else {
+            await shopService
+                .createShop(value)
+                .then((response) => {
+                    const { status, message } = response?.data;
+                    if (status) {
+                        onShopAdd();
+                        handleDialogClose();
+                        toast.success(message);
+                    }
+                })
+                .catch((error: Error) => toast.error(error?.message));
+        }
     };
 
     return (
         <Formik
             initialValues={getData()}
             onSubmit={handleSubmit}
-            // validationSchema={ShopValidationSchema}
+            validationSchema={ShopValidationSchema}
             enableReinitialize={true}
             validateOnBlur={false}
             validateOnChange={true}
@@ -238,12 +243,13 @@ const ShopForm: React.FC<ShopFormProps> = ({ shop, onShopAdd, handleDialogClose 
                                     />
                                 </Grid>
                                 <Grid item xs={12}>
+                                    <div className='text-xl font-bold mb-3'>Shop Targets</div>
                                     <FieldArray
                                         name="target"
                                         render={(arrayHelpers) => (
                                             <>
-                                                {values?.target?.map((target, index) => (
-                                                    <Grid container spacing={3} key={index}>
+                                                {values?.target?.map((target, index) => {
+                                                    return <Grid container spacing={3} key={index} className='mb-3 items-end'>
                                                         <Grid item xs={5}>
                                                             <label>Target</label>
                                                             <Field
@@ -253,8 +259,9 @@ const ShopForm: React.FC<ShopFormProps> = ({ shop, onShopAdd, handleDialogClose 
                                                                 onChange={(event) => setFieldValue(`target.${index}.target`, event.target?.value)}
                                                                 component={FormikInput}
                                                             />
+                                                            <ErrorMessage name={`target.${index}.target`} component="p" className="error-message" />
                                                         </Grid>
-                                                        <Grid item xs={5}>
+                                                        <Grid item xs={4}>
                                                             <label>Select Category</label>
                                                             <Field
                                                                 name={`target.${index}.category`}
@@ -268,25 +275,33 @@ const ShopForm: React.FC<ShopFormProps> = ({ shop, onShopAdd, handleDialogClose 
                                                                 onChange={(event) => setFieldValue(`target.${index}.category`, event.target?.value)}
                                                                 component={FormikSelect}
                                                             />
+                                                            <ErrorMessage name={`target.${index}.category`} component="p" className="error-message" />
                                                         </Grid>
-                                                        <Grid item xs={2}>
+                                                        <Grid item xs={3} className='flex gap-3'>
                                                             {index > 0 && (
                                                                 <button
                                                                     type="button"
+                                                                    className='flex items-center gap-2 bg-[#ed008c] p-3 rounded-lg text-white'
                                                                     onClick={() => arrayHelpers.remove(index)}
                                                                 >
-                                                                    <MdDeleteForever />
+                                                                    <MdDeleteForever className='text-xl' />
                                                                 </button>
+                                                            )}
+                                                            {values?.target?.length === (index + 1) && (
+                                                                <Button
+                                                                    variant="contained"
+                                                                    color="secondary"
+                                                                    disabled={categories?.length === (index + 1)}
+                                                                    type="button"
+                                                                    className='outlinedBtn'
+                                                                    onClick={() => arrayHelpers.push({ target: '', category: 0 })}
+                                                                >
+                                                                    <FaPlusCircle className='text-white mr-2' /> Add More
+                                                                </Button>
                                                             )}
                                                         </Grid>
                                                     </Grid>
-                                                ))}
-                                                <button
-                                                    type="button"
-                                                    onClick={() => arrayHelpers.push({ target: '', category: '' })}
-                                                >
-                                                    <FaPlusCircle />
-                                                </button>
+                                                })}
                                             </>
                                         )}
                                     />
