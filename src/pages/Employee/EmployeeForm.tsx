@@ -66,8 +66,8 @@ const EmployeeForm: React.FC<EmployeeFormProps> = ({ employee, onEmployeeAdd, ha
             .catch((error: Error) => toast.error(error?.message));
     };
 
-    const handleSubmit = async (value: IEmployeesModel) => {
-        const updatePayload = generatePayload(employee, value);
+    const handleSubmit = async (values: IEmployeesModel) => {
+        const updatePayload = generatePayload(employee, values);
 
         if (employee?.id) {
             const formData = new FormData();
@@ -84,7 +84,7 @@ const EmployeeForm: React.FC<EmployeeFormProps> = ({ employee, onEmployeeAdd, ha
                 .catch((error: Error) => toast.error(error?.message));
         } else {
             const formData = new FormData();
-            for (const element of Object.keys(value)) formData.append(element, value[element]);
+            for (const element of Object.keys(values)) formData.append(element, values[element]);
             await employeeService
                 .createEmployee(formData)
                 .then((response) => {
@@ -128,8 +128,8 @@ const EmployeeForm: React.FC<EmployeeFormProps> = ({ employee, onEmployeeAdd, ha
                                     <Field
                                         placeholder="Phone"
                                         name="phone"
+                                        maxLength={10}
                                         value={values?.phone}
-                                        disabled={employee?.id > 0}
                                         onChange={(event) => setFieldValue("phone", event?.target?.value)}
                                         component={FormikInput}
                                     />
@@ -139,9 +139,9 @@ const EmployeeForm: React.FC<EmployeeFormProps> = ({ employee, onEmployeeAdd, ha
                                     <Field
                                         placeholder="Aadhar Card Number"
                                         name="aadhar_card_number"
-                                        type='number'
+                                        maxLength={12}
                                         value={values?.aadhar_card_number}
-                                        onChange={(event) => setFieldValue("aadhar_card_number", event?.target?.value)}
+                                        onChange={(event) => setFieldValue("aadhar_card_number", +event?.target?.value)}
                                         component={FormikInput}
                                     />
                                 </Grid>
@@ -150,6 +150,7 @@ const EmployeeForm: React.FC<EmployeeFormProps> = ({ employee, onEmployeeAdd, ha
                                     <Field
                                         placeholder="Pan Card Number"
                                         name="pan_card_number"
+                                        maxLength={10}
                                         value={values?.pan_card_number}
                                         onChange={(event) => setFieldValue("pan_card_number", event?.target?.value)}
                                         component={FormikInput}
@@ -183,15 +184,6 @@ const EmployeeForm: React.FC<EmployeeFormProps> = ({ employee, onEmployeeAdd, ha
                                         component={FormikSelect}
                                     />
                                 </Grid>
-                                {/* <Grid item xs={6}>
-                                    <label>Joining Date</label>
-                                    <Field
-                                        name="joining_date"
-                                        value={values?.joining_date}
-                                        onChange={(value) => setFieldValue("joining_date", DateToLocalDateString(value))}
-                                        component={FormikDatePicker}
-                                    />
-                                </Grid> */}
                                 <Grid item xs={6}>
                                     <div className='mb-5'>
                                         <label>Joining Date</label>

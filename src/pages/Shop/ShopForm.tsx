@@ -172,6 +172,7 @@ const ShopForm: React.FC<ShopFormProps> = ({ shop, onShopAdd, handleDialogClose 
                                     <Field
                                         placeholder="Phone"
                                         name="phone"
+                                        maxLength={10}
                                         value={values?.phone}
                                         onChange={(event) => setFieldValue("phone", event.target?.value)}
                                         component={FormikInput}

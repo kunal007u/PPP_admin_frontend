@@ -36,13 +36,8 @@ const Login: React.FC = () => {
     );
 
     const handleSubmit = async (values: ILoginRequestModel) => {
-        const value = {
-            phone: `+91${values?.phone}`,
-            password: values?.password,
-        }
-        console.log("🚀 ~ handleSubmit ~ value:", value)
         await accountService
-            .login(value)
+            .login(values)
             .then((response) => {
                 const responseData: ILoginResponseModel = response?.data?.data;
                 if (response?.data?.status) {
@@ -105,7 +100,7 @@ const Login: React.FC = () => {
                                                 placeholder="1234567890"
                                                 maxLength={10}
                                                 component={FormikInput}
-                                                />
+                                            />
                                         </Grid>
                                         <Grid item xs={12}>
                                             <label className='mb-1 text-[#165496]'>Password</label>
@@ -126,7 +121,7 @@ const Login: React.FC = () => {
                                         </Grid>
                                     </Grid>
                                     <div className="text-right text-slate-500 underline mt-4">
-                                        <p className='text-sm'><span className='cursor-pointer' onClick={()=> navigate(Routing.ForgotPassword)}>Forgot Password?</span></p>
+                                        <p className='text-sm'><span className='cursor-pointer' onClick={() => navigate(Routing.ForgotPassword)}>Forgot Password?</span></p>
                                     </div>
                                     <Button
                                         variant="contained"

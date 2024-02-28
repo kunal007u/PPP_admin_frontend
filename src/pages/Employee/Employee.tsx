@@ -89,9 +89,6 @@ const Employee: React.FC = () => {
     };
   }, []);
 
-  console.log(loader);
-
-
   const getEmployees = async (filter: IEmployeeFilter) => {
     setLoader(true)
     await employeeService

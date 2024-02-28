@@ -17,8 +17,8 @@ export const ShopValidationSchema = () => {
                     category: Yup.number().nullable().required('Category is required!').moreThan(0, 'Category is required!'),
                 })
             )
-            .required('Must have friends')
-            .min(3, 'Minimum of 3 friends'),
+            .required('Must have Targets')
+            .min(1, 'Minimum of 3 Targets'),
     });
 };
 
