@@ -6,6 +6,8 @@ import orderService from '../../services/order-service';
 import { toast } from 'react-toastify';
 import { IOrderModel, IOrderProductModel } from '../../models/order';
 import { TableRowsLoader } from '../../utils/commonFunctions';
+import Shop from './../Shop/Shop';
+import { DateUTCToLocalDateString } from '../../utils/dateFormat';
 
 type ParamsType = {
     id?: string;
@@ -18,6 +20,9 @@ const OrderDetails = () => {
     const [orders, setOrders] = React.useState(null);
     const [orderProducts, setOrderProducts] = React.useState([]);
     const [loader, setLoader] = React.useState(false);
+
+    console.log(orders);
+
 
     const columns: Array<IColumn> = React.useMemo(
         () => [
@@ -57,10 +62,10 @@ const OrderDetails = () => {
     const getOrders = async () => {
         setLoader(true);
         await orderService
-        .getOrderById(+id)
-        .then((response) => {
-            const { status } = response?.data;
-            if (status) {
+            .getOrderById(+id)
+            .then((response) => {
+                const { status } = response?.data;
+                if (status) {
                     setLoader(false);
                     const responseData = response?.data?.data;
                     setOrders(responseData);
@@ -82,6 +87,35 @@ const OrderDetails = () => {
                     </Button>
                 </div>
             </div>
+
+            <div className="flex-container grid grid-cols-2 gap-5 mb-5">
+                <Box className="white-box p-5 rounded-xl bg-white">
+                    <p className='text-base font-medium bg-[#165496] text-white p-2 rounded-md text-center'>Shop</p>
+
+                    <div className="shop-detail-detail-card mt-3">
+                        <table>
+                            <tr><td className='font-medium'>Shop name</td><td className='px-2'>:</td><td>{orders?.shop?.shop_name ?? 'not available'}</td></tr>
+                            <tr><td className='font-medium'>Contact person name</td><td className='px-2'>:</td><td>{orders?.shop?.contact_person_name ?? 'not available'}</td></tr>
+                            <tr><td className='font-medium'>Contact number</td><td className='px-2'>:</td><td>{orders?.shop?.phone ?? 'not available'}</td></tr>
+                            <tr><td className='font-medium'>Address</td><td className='px-2'>:</td><td>{orders?.shop?.address ?? 'not available'}</td></tr>
+                        </table>
+                    </div>
+                </Box>
+                <Box className="white-box p-5 rounded-xl bg-white">
+                    <p className='text-base font-medium bg-[#165496] text-white p-2 rounded-md text-center'>Order</p>
+
+                    <div className="shop-detail-detail-card mt-3">
+                        <table>
+                            <tr><td className='font-medium'>Total amount</td><td className='px-2'>:</td><td>{orders?.amount ?? 'not available'}</td></tr>
+                            <tr><td className='font-medium'>Order date</td><td className='px-2'>:</td><td>{DateUTCToLocalDateString(orders?.created_at) ?? 'not available'}</td></tr>
+                            <tr><td className='font-medium'>Salesman</td><td className='px-2'>:</td><td>{orders?.salesman?.name ?? 'not available'}</td></tr>
+                            <tr><td className='font-medium'>Status</td><td className='px-2'>:</td><td>{orders?.status ?? 'not available'}</td></tr>
+                        </table>
+                    </div>
+                </Box>
+
+            </div>
+
 
             <Box className="white-box p-5 rounded-xl bg-white">
 
