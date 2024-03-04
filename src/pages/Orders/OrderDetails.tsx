@@ -21,9 +21,6 @@ const OrderDetails = () => {
     const [orderProducts, setOrderProducts] = React.useState([]);
     const [loader, setLoader] = React.useState(false);
 
-    console.log(orders);
-
-
     const columns: Array<IColumn> = React.useMemo(
         () => [
             {
@@ -41,6 +38,14 @@ const OrderDetails = () => {
             {
                 name: 'Price',
                 data: 'price',
+            },
+            {
+                name: 'Quantity',
+                data: 'quantity',
+            },
+            {
+                name: 'Amount',
+                data: 'amount',
             },
             {
                 name: 'Description',
@@ -143,8 +148,10 @@ const OrderDetails = () => {
                                     <TableRow key={index} className="table-row" >
                                         <TableCell>{index + 1}</TableCell>
                                         <TableCell className='capitalize'>{orderProduct?.product?.product_name ?? ''}</TableCell>
-                                        <TableCell className='capitalize'></TableCell>
-                                        <TableCell className='capitalize'>{orderProduct?.product?.price ?? ''}</TableCell>
+                                        <TableCell className='capitalize'>{orderProduct?.company_name ?? ''}</TableCell>
+                                        <TableCell className='capitalize'>{orderProduct?.per_product_price ?? ''}</TableCell>
+                                        <TableCell className='capitalize'>{orderProduct?.quantity ?? ''}</TableCell>
+                                        <TableCell className='capitalize'>{orderProduct?.amount ?? ''}</TableCell>
                                         <TableCell className='capitalize'>{orderProduct?.product?.description ?? ''}</TableCell>
                                     </TableRow>
                                 ))

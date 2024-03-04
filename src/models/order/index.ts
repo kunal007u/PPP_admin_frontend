@@ -15,6 +15,7 @@ export interface IOrderModel extends IBaseCreateRequest, IBaseUpdateRequest {
 export interface IOrderProductModel extends IBaseCreateRequest, IBaseUpdateRequest {
     id: number,
     quantity: number,
+    company_name: string,
     per_product_price: string,
     amount: string,
     product: IProductModel,
