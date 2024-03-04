@@ -8,4 +8,5 @@ export enum Modules {
   Company = "Company",
   SubCategory = "Sub Category",
   Category = "Category",
+  Designation = "Designation",
 }

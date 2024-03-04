@@ -12,7 +12,7 @@ import { FormikInput } from '../../shared/formik-fields';
 import { ILoginRequestModel, ILoginResponseModel } from '../../models/account';
 import accountService from '../../services/account-service';
 import { Routing } from '../../routes/routing';
-import { ForgotPasswordValidationSchema, LoginValidationSchema } from '../../validation/account';
+import { LoginValidationSchema } from '../../validation/account';
 
 const Login: React.FC = () => {
     const dispatch = useDispatch();
@@ -21,8 +21,8 @@ const Login: React.FC = () => {
     const [showPassword, setShowPassword] = React.useState(false);
 
     const initialState: ILoginRequestModel = {
-        phone: '8200170255',
-        password: 'admin@1234',
+        phone: '',
+        password: '',
     };
 
     const handleShowPassword = React.useCallback((show: boolean) => {
@@ -76,7 +76,7 @@ const Login: React.FC = () => {
                 <Formik
                     initialValues={initialState}
                     onSubmit={handleSubmit}
-                    validationSchema={ForgotPasswordValidationSchema}
+                    validationSchema={LoginValidationSchema}
                     validateOnBlur={false}
                     validateOnChange={true}
                     enableReinitialize={true}

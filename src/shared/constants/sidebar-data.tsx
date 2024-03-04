@@ -66,5 +66,11 @@ export const sidebarRoutes: ISidebarData[] = [
     name: "Category",
     icon: images?.IcCatagory,
   },
+  {
+    module: Modules.Designation,
+    route: Routing.Designation,
+    name: "Designation",
+    icon: images?.IcDesignation,
+  },
 ];
 

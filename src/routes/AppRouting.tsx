@@ -21,6 +21,7 @@ const Product = lazy(() => import("../pages/Product/Product"));
 const Company = lazy(() => import("../pages/Company/Company"));
 const SubCategory = lazy(() => import("../pages/SubCategory/SubCategory"));
 const Category = lazy(() => import("../pages/Category/Category"));
+const Designation = lazy(() => import("../pages/Designation/Designation"));
 
 
 const privateRoute = (Element: any, props?: any) => {
@@ -83,6 +84,10 @@ const routes = createBrowserRouter([
   {
     path: Routing.Category,
     element: <MainLayout>{privateRoute(Category)}</MainLayout>,
+  },
+  {
+    path: Routing.Designation,
+    element: <MainLayout>{privateRoute(Designation)}</MainLayout>,
   },
 ]);
 

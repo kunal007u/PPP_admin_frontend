@@ -16,4 +16,5 @@ export const Routing = {
   Company: `${PATH_PREFIX}/company`,
   SubCategory: `${PATH_PREFIX}/sub-category`,
   Category: `${PATH_PREFIX}/category`,
+  Designation: `${PATH_PREFIX}/designation`,
 };

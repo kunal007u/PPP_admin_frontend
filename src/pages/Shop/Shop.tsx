@@ -77,7 +77,7 @@ const Shop: React.FC = () => {
                 data: 'salesman_name',
             },
             {
-                name: 'Taregts',
+                name: 'Target',
                 data: 'target_total',
             },
             {

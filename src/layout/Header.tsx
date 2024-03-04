@@ -1,21 +1,18 @@
-import React from 'react'
-import accountService from '../services/account-service';
-import { Routing } from '../routes/routing';
-import { useDispatch, useSelector } from 'react-redux';
-import { toast } from 'react-toastify';
-import '../assets/style/header.css'
-import { AppBar, Avatar, Grid, IconButton, MenuItem, Popover, Toolbar, Typography } from '@mui/material';
-import images from '../assets/images';
-import { IApplicationState } from '../store/state/app-state';
-import { useNavigate } from 'react-router-dom';
-import { adminLogout } from '../store/slices/authSlice';
-import DialogForm from '../shared/components/DialogForm';
+import { Avatar, IconButton, MenuItem, Popover, Typography } from '@mui/material';
+import React from 'react';
 import { MdLock, MdPassword } from 'react-icons/md';
+import { useDispatch, useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
+import { toast } from 'react-toastify';
+import images from '../assets/images';
+import '../assets/style/header.css';
+import { Routing } from '../routes/routing';
+import accountService from '../services/account-service';
+import DialogForm from '../shared/components/DialogForm';
+import { adminLogout } from '../store/slices/authSlice';
+import { IApplicationState } from '../store/state/app-state';
+import ChangePassword from './../pages/Account/ChangePassword';
 
-const removeAll = () => {
-  document.body.classList.remove('show-search');
-  document.body.classList.remove('show-sidebar');
-};
 function stringAvatar(name) {
   const a =
     name?.split(' ').length >= 2
@@ -32,9 +29,7 @@ export const toggleSidebar = () => {
     document.body.classList.remove('hide-sidebar');
   } else {
     document.body.classList.add('hide-sidebar');
-
   }
-
 };
 
 const Header = () => {
@@ -93,7 +88,7 @@ const Header = () => {
         onClick={toggleSidebar}
       >
         <Avatar className='side-menu' variant="circular" >
-          <img src={images.IcHamburgDefault} />
+          <img src={images.IcHamburgDefault} alt='' />
         </Avatar>
       </IconButton>
       <IconButton
@@ -103,7 +98,7 @@ const Header = () => {
         color="inherit"
         onClick={handleUserOpen}
       >
-        <Avatar variant="circular" sx={{ width: 30, height: 30 }}>
+        <Avatar variant="circular" sx={{ width: 40, height: 40 }}>
           {stringAvatar(userData?.name ? userData?.name : 'A B')}
         </Avatar>
       </IconButton>
@@ -153,14 +148,14 @@ const Header = () => {
           </MenuItem>
         </ul>
       </Popover>
-      {/* <DialogForm
+      <DialogForm
         scroll="body"
         maxWidth="sm"
         title="Change Password"
         openDialog={openDialog}
         handleDialogClose={handleDialogClose}
-      bodyContent={<ChangePassword handleDialogClose={handleDialogClose} />}
-      /> */}
+        bodyContent={<ChangePassword handleDialogClose={handleDialogClose} />}
+      />
     </div>
   )
 }

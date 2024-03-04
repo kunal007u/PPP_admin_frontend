@@ -15,5 +15,6 @@ export default {
     IcRoute: require('./route.svg').default,
     IcShop: require('./shop.svg').default,
     IcProduct: require('./product.svg').default,
+    IcDesignation: require('./designation.svg').default,
     ProfileBg: require('./profile-bg.png'),
 };

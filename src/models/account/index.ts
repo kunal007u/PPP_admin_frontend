@@ -30,3 +30,10 @@ export interface IForgotPasswordModel {
 }
 
 
+export interface IChangePasswordModel {
+    old_password: string,
+    new_password: string;
+    confirm_password: string;
+}
+
+
