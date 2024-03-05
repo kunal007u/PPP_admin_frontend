@@ -382,7 +382,7 @@ const Company: React.FC = () => {
             <DialogForm
                 scroll='body'
                 maxWidth="sm"
-                title={`${companyRef.current?.id ? 'Update' : 'Add'} Sub Category`}
+                title={`${companyRef.current?.id ? 'Update' : 'Add'} Company`}
                 openDialog={openDialog}
                 handleDialogClose={handleDialogClose}
                 bodyContent={
