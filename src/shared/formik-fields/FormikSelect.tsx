@@ -10,7 +10,7 @@ interface ISelectOption {
 }
 
 const FormikSelect = ({ field: { ...fields }, form: { touched, errors }, ...props }): React.ReactNode => {
-    const { defaultOption, sx, fullWidth = true, hasObject = false, className, ...rest } = props;
+    const { defaultOption, sx, placeholder, fullWidth = true, hasObject = false, className, ...rest } = props;
     const error = Boolean(_.get(touched, fields.name) && _.get(errors, fields.name));
     const getError = () => {
         let errorString = errors;
@@ -32,7 +32,7 @@ const FormikSelect = ({ field: { ...fields }, form: { touched, errors }, ...prop
                 }}
                 sx={sx}
             >
-                {defaultOption && <MenuItem value={typeof fields.value === 'string' ? '' : 0}> -- Select -- </MenuItem>}
+                {defaultOption && <MenuItem disabled value={typeof fields.value === 'string' ? '' : 0}>---- {placeholder} ---</MenuItem>}
                 {props.options &&
                     props.options.map((option: ISelectOption) => (
                         <MenuItem

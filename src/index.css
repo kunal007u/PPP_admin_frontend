@@ -2,3 +2,83 @@
 @tailwind components;
 @tailwind utilities;
 
+
+.main-layout {
+    background-color: #ebeff1;
+    transition: all 0.3s linear;
+    display: flex;
+}
+
+aside{
+    min-width: 250px !important;
+    width: 250px !important;
+    height: 100vh;
+    transition: all 0.2s linear;
+    overflow: auto;
+}
+
+aside::-webkit-scrollbar{
+    display: none;
+}
+
+.right-side-component{
+    height: 100vh;
+    width: calc(100vw - 250px);
+    transition: width 0.2s linear;
+    padding: 20px;
+    overflow: auto;
+}
+
+.hide-sidebar .main-layout .right-side-component{
+    width: calc(100vw - 70px);
+
+}
+
+.hide-sidebar .main-layout aside{
+    min-width: 70px !important;
+    width: 70px !important;
+}
+
+.rounded-logo-container{
+    transition: all 0.3s linear;
+}
+
+.hide-sidebar .rounded-logo-container{
+    padding: 1.25rem 4px !important;
+}
+
+.white-box {
+    box-shadow: 2px 0px 10px rgba(0, 0, 0, 0.103);
+}
+
+.outlinedBtn {
+    padding: 12px 25px !important;
+    border-radius: 10px !important;
+}
+
+.main-table thead tr th:first-child {
+    border-radius: 10px 0px 0px 0px !important;
+}
+
+.main-table thead tr th:last-child {
+    border-radius: 0px 10px 0px 0px !important;
+}
+
+.TableFooter{
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.TableFooter .rowsPerPage{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.TableFooter .rowsPerPage .pagination .select > div{
+    padding-top: 5px  !important;
+    padding-bottom: 5px  !important;
+
+}

@@ -10,8 +10,52 @@ import { camelCase } from 'lodash';
 // import messages from "../shared/constants/messages";
 // import { toast } from "react-toastify";
 // import { adminLogout } from "../store/slices/authSlice";
+import { TableCell, TableRow, Skeleton } from '@mui/material';
+
+
+
+// table skeleton
+export const TableRowsLoader = ({ rowsNum = 5, columnsNum = 1 }) => {
+  const renderSkeletonCells = () => {
+    const skeletonCells: JSX.Element[] = [];
+    for (let i = 1; i < columnsNum; i++) {
+      skeletonCells.push(
+        <TableCell key={i} >
+          <Skeleton animation="wave" variant="text" />
+        </TableCell>
+      );
+    }
+    return skeletonCells;
+  };
+
+  return (
+    <>
+      {
+        [...Array(rowsNum)].map((_, index) => (
+          <TableRow key={index} >
+            <TableCell component={"th" as any} scope="row" >
+              <Skeleton animation="wave" variant="text" />
+            </TableCell>
+            {renderSkeletonCells()}
+          </TableRow>
+        ))
+      }
+    </>
+  );
+};
 
 export const stringIsNumber = (value) => isNaN(Number(value)) === false;
+
+// Turn payload into patch Api payload
+export const generatePayload = (formData, originalData) => {
+  const payload: any = {};
+  for (const key in formData) {
+    if (formData[key] !== originalData[key]) {
+      payload[key] = originalData[key];
+    }
+  }
+  return payload;
+};
 
 // Turn enum into array
 export const enumToArray = (enumeration) => {
@@ -20,6 +64,7 @@ export const enumToArray = (enumeration) => {
     .map((key) => enumeration[key]);
 };
 
+// Turn api response into camelizeKeys response
 export const camelizeKeys = (obj) => {
   if (Array.isArray(obj)) {
     return obj.map((v) => camelizeKeys(v));
@@ -40,11 +85,11 @@ export const handlePageDetailChange = (action: any, value: any, pageDetails: Pag
 
   switch (action) {
     case PageActions.OrderDetailChange: {
-      const isAsc = pageDetail.sortBy === value && pageDetail.sort === ORDER_BY_ASC;
+      const isAsc = pageDetail.sort_by === value && pageDetail.sort === ORDER_BY_ASC;
       pageDetail = {
         ...pageDetail,
         sort: isAsc ? ORDER_BY_DESC : ORDER_BY_ASC,
-        sortBy: value,
+        sort_by: value,
       };
       break;
     }
@@ -52,7 +97,7 @@ export const handlePageDetailChange = (action: any, value: any, pageDetails: Pag
       pageDetail = {
         ...pageDetail,
         page: value,
-        offset: (value - 1) * pageDetail?.limit,
+        // offset: (value - 1) * pageDetail?.limit,
       };
       break;
     }
@@ -61,7 +106,7 @@ export const handlePageDetailChange = (action: any, value: any, pageDetails: Pag
         ...pageDetail,
         page: Digits.One,
         limit: value,
-        offset: Digits.Zero,
+        // offset: Digits.Zero,
       };
       break;
     }

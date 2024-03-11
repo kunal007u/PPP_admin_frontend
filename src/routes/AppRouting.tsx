@@ -6,6 +6,7 @@ import ProtectedRoute from "./ProtectedRoute";
 
 const PublicLayout = lazy(() => import("../layout/PublicLayout"));
 const MainLayout = lazy(() => import("../layout/MainLayout"));
+const NotFound = lazy(() => import("../layout/NotFound"));
 
 const Login = lazy(() => import("../pages/Account/Login"));
 const ForgotPassword = lazy(() => import("../pages/Account/ForgotPassword"));
@@ -13,12 +14,14 @@ const ForgotPassword = lazy(() => import("../pages/Account/ForgotPassword"));
 const Dashboard = lazy(() => import("../pages/Dashboard/Dashboard"));
 const Employee = lazy(() => import("../pages/Employee/Employee"));
 const Orders = lazy(() => import("../pages/Orders/Orders"));
+const OrderDetails = lazy(() => import("../pages/Orders/OrderDetails"));
 const Shop = lazy(() => import("../pages/Shop/Shop"));
 const Route = lazy(() => import("../pages/Route/Route"));
 const Product = lazy(() => import("../pages/Product/Product"));
 const Company = lazy(() => import("../pages/Company/Company"));
 const SubCategory = lazy(() => import("../pages/SubCategory/SubCategory"));
 const Category = lazy(() => import("../pages/Category/Category"));
+const Designation = lazy(() => import("../pages/Designation/Designation"));
 
 
 const privateRoute = (Element: any, props?: any) => {
@@ -39,6 +42,10 @@ const routes = createBrowserRouter([
     element: (<PublicLayout><ForgotPassword /></PublicLayout>),
   },
   {
+    path: Routing.NotFound,
+    element: (<PublicLayout><NotFound /></PublicLayout>),
+  },
+  {
     path: Routing.Dashboard,
     element: <MainLayout>{privateRoute(Dashboard)}</MainLayout>,
   },
@@ -49,6 +56,10 @@ const routes = createBrowserRouter([
   {
     path: Routing.Orders,
     element: <MainLayout>{privateRoute(Orders)}</MainLayout>,
+  },
+  {
+    path: Routing.OrderDetails,
+    element: <MainLayout>{privateRoute(OrderDetails)}</MainLayout>,
   },
   {
     path: Routing.Shop,
@@ -73,6 +84,10 @@ const routes = createBrowserRouter([
   {
     path: Routing.Category,
     element: <MainLayout>{privateRoute(Category)}</MainLayout>,
+  },
+  {
+    path: Routing.Designation,
+    element: <MainLayout>{privateRoute(Designation)}</MainLayout>,
   },
 ]);
 

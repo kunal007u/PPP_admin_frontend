@@ -65,12 +65,9 @@ const ForgotPassword: React.FC = () => {
     );
 
     const handlePhoneNumberSubmit = async (values: IForgotPasswordModel) => {
-        const value = {
-            phone: `+91${values?.phone}`,
-        };
-        phoneRef.current = value
+        phoneRef.current = values
         await accountService
-            .forgotPassword(value)
+            .forgotPassword(values)
             .then((response) => {
                 if (response?.data?.status) {
                     setActionType(ActionType.Otp);

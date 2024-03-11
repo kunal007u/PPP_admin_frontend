@@ -8,8 +8,8 @@ let portalTheme = createTheme({
         },
         primary: {
             main: '#165496',
-            dark: '#c45227',
-            light: '#de6031',
+            // dark: '#c45227',
+            // light: '#de6031',
         },
         secondary: {
             main: '#ED008C',
@@ -233,7 +233,7 @@ portalTheme = createTheme(portalTheme, {
                     // paddingTop: 13,
                     // paddingBottom: 13,
                     // paddingLeft: 13,
-                    padding: 13,
+                    padding: 10,
                     // height: 24,
                     textAlign: 'left',
                 },
@@ -261,6 +261,9 @@ portalTheme = createTheme(portalTheme, {
                     paddingLeft: 15,
                     paddingRight: 15,
                     boxShadow: 'none!important',
+                    '&.Mui-disabled': {
+                        backgroundColor: `${[portalTheme.palette.secondary.dark]} !important`,
+                    },
                 },
                 containedSizeSmall: {
                     fontSize: 12,
@@ -330,6 +333,14 @@ portalTheme = createTheme(portalTheme, {
                         backgroundColor: [portalTheme.palette.common.white],
                     },
                 },
+                containedSecondary: {
+                    backgroundColor: `${[portalTheme.palette.secondary.main]} !important`,
+                    borderRadius: 50,
+                    '&:hover': {
+                        borderColor: [portalTheme.palette.secondary.main],
+                        backgroundColor: [portalTheme.palette.common.white],
+                    },
+                },
 
                 startIcon: {
                     marginRight: 6,
@@ -347,9 +358,9 @@ portalTheme = createTheme(portalTheme, {
                         padding: 8,
                     },
                     '& svg': {
-                        width: 25,
-                        height: 25,
-                        color: '#D4582A',
+                        width: 22,
+                        height: 22,
+                        color: [portalTheme.palette.secondary.main],
                     },
                 },
             },
@@ -386,7 +397,7 @@ portalTheme = createTheme(portalTheme, {
             styleOverrides: {
                 root: {
                     borderBottom: '1px solid',
-                    borderColor: [portalTheme.palette.secondary.light],
+                    borderColor: [portalTheme.palette.secondary.dark],
                     '& .MuiCheckbox-root': {
                         marginLeft: -8,
                         marginTop: -8,
@@ -398,8 +409,9 @@ portalTheme = createTheme(portalTheme, {
                     fontSize: '1rem',
                     lineHeight: 1.2,
                     fontWeight: 500,
-                    color: [portalTheme.palette.text.primary],
+                    color: [portalTheme.palette.common.white],
                     whiteSpace: 'nowrap',
+                    backgroundColor: [portalTheme.palette.primary.main],
                 },
                 body: {
                     padding: '9px 10px',
@@ -666,27 +678,77 @@ portalTheme = createTheme(portalTheme, {
             },
         },
 
+        // MuiSwitch: {
+        //     styleOverrides: {
+        //         root: {
+        //             marginLeft: -9,
+        //         },
+        //         track: {
+        //             opacity: 0.2,
+        //             height: 12,
+        //         },
+        //         thumb: {
+        //             width: 18,
+        //             height: 18,
+        //         },
+        //         switchBase: {
+        //             '&.Mui-disabled': {
+        //                 '& .MuiSwitch-thumb': {
+        //                     backgroundColor: [portalTheme.palette.text.disabled],
+        //                 },
+        //                 '& + .MuiSwitch-track': {
+        //                     backgroundColor: [portalTheme.palette.secondary.dark],
+        //                 },
+        //             },
+        //         },
+        //     },
+        // },
+
         MuiSwitch: {
             styleOverrides: {
                 root: {
-                    marginLeft: -9,
-                },
-                track: {
-                    opacity: 0.2,
-                    height: 12,
-                },
-                thumb: {
-                    width: 18,
+                    width: 35,
                     height: 18,
-                },
-                switchBase: {
-                    '&.Mui-disabled': {
-                        '& .MuiSwitch-thumb': {
-                            backgroundColor: [portalTheme.palette.text.disabled],
+                    padding: 0,
+                    '& .MuiSwitch-switchBase': {
+                        padding: 0,
+                        margin: 2,
+                        transitionDuration: '300ms',
+                        '&.Mui-checked': {
+                            transform: 'translateX(17px)',
+                            color: '#fff',
+                            '& + .MuiSwitch-track': {
+                                backgroundColor: [portalTheme.palette.primary.main],
+                                opacity: 1,
+                                border: 0,
+                            },
+                            '&.Mui-disabled + .MuiSwitch-track': {
+                                opacity: 0.5,
+                            },
                         },
-                        '& + .MuiSwitch-track': {
-                            backgroundColor: [portalTheme.palette.secondary.dark],
+                        '&.Mui-focusVisible .MuiSwitch-thumb': {
+                            color: '#33cf4d',
+                            border: '6px solid #fff',
                         },
+                        '&.Mui-disabled .MuiSwitch-thumb': {
+                            color: portalTheme.palette.text.disabled,
+                        },
+                        '&.Mui-disabled + .MuiSwitch-track': {
+                            opacity: 0.7,
+                        },
+                    },
+                    '& .MuiSwitch-thumb': {
+                        boxSizing: 'border-box',
+                        width: 14,
+                        height: 14,
+                    },
+                    '& .MuiSwitch-track': {
+                        borderRadius: 26 / 2,
+                        backgroundColor: '#D9D9D9',
+                        opacity: 1,
+                        // transition: theme.transitions.create(['background-color'], {
+                        //     duration: 500,
+                        // }),
                     },
                 },
             },
@@ -765,6 +827,9 @@ portalTheme = createTheme(portalTheme, {
                 paperWidthXl: {
                     maxWidth: 1400,
                     width: 1400,
+                },
+                backdrop: {
+                    backdropFilter: 'blur(3px)',
                 },
             },
         },
@@ -846,12 +911,25 @@ portalTheme = createTheme(portalTheme, {
             },
         },
 
+        MuiBackdrop: {
+            styleOverrides: {
+                root: {
+                    // backdropFilter: 'blur(3px)',
+                },
+            },
+        },
+
         MuiCalendarPicker: {
             styleOverrides: {
                 root: {
                     '& .MuiPickersDay-root': {
                         width: 32,
                         height: 32,
+                        '&.Mui-selected': {
+                            '&:hover': {
+                                backgroundColor: [portalTheme.palette.primary.main],
+                            },
+                        },
                         '& .PrivatePickersSlideTransition-root': {
                             minHeight: 196,
                         },

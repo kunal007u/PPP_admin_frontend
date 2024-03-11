@@ -2,7 +2,7 @@
 import { AxiosResponse } from 'axios';
 import httpService from './http-service';
 import { ApiResponseModel } from './api';
-import { IForgotPasswordModel, ILoginRequestModel, ILoginResponseModel } from '../models/account';
+import { IChangePasswordModel, IForgotPasswordModel, ILoginRequestModel, ILoginResponseModel } from '../models/account';
 import { IRoutesModel } from '../models/routes';
 
 const login = async (requestBody: ILoginRequestModel): Promise<AxiosResponse<ApiResponseModel<ILoginResponseModel>>> =>
@@ -19,6 +19,9 @@ const forgotPassword = async (requestBody: IForgotPasswordModel): Promise<AxiosR
 const varifyOTP = async (requestBody: IForgotPasswordModel): Promise<AxiosResponse<ApiResponseModel<boolean>>> =>
     httpService.post<ApiResponseModel<boolean>>(`verify_password/`, requestBody);
 
+const changePassword = async (requestBody: IChangePasswordModel): Promise<AxiosResponse<ApiResponseModel<boolean>>> =>
+    httpService.post<ApiResponseModel<boolean>>(`change_password/`, requestBody);
+
 // const routePermission = async (routeId: number): Promise<AxiosResponse<ApiResponseModel<IRoleRoutePermissionModel>>> =>
 //     httpService.get<ApiResponseModel<IRoleRoutePermissionModel>>(`${endPointBaseURL}/routePermission/${routeId}`);
 
@@ -28,6 +31,7 @@ export default {
     readPermission,
     forgotPassword,
     varifyOTP,
+    changePassword,
 
     // routePermission,
 };

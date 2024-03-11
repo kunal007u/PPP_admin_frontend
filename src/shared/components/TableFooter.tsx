@@ -28,8 +28,8 @@ const TableFooter: React.FC<ITableFooterProps> = ({
                 <Typography variant="caption" className="label">
                     Rows per page:
                 </Typography>
-                <FormControl className="border-less-control">
-                    <Select value={rowsPerPage} onChange={(event) => onRowsPerPageChange(+event?.target?.value)}>
+                <FormControl className="border-less-control pagination">
+                    <Select className='select' value={rowsPerPage} onChange={(event) => onRowsPerPageChange(+event?.target?.value)}>
                         {PAGE_OPTIONS?.map((option) => (
                             <MenuItem value={option} key={option}>
                                 {option}

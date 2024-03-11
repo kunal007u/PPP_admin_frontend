@@ -1,6 +1,7 @@
 import { useDropzone } from 'react-dropzone';
 import { FormHelperText, InputLabel } from '@mui/material';
-import { LuUpload } from 'react-icons/lu'
+import { LuUpload } from 'react-icons/lu';
+import { IoMdClose } from "react-icons/io";
 import { Document, Page, pdfjs } from 'react-pdf/dist/esm/entry.webpack';
 
 pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.js`;
@@ -13,10 +14,14 @@ const CustomDropzoneInput = ({ field, form: { touched, errors }, ...props }) => 
 
     const error = Boolean(touched[field.name] && errors[field.name]);
 
+    const handleRemoveImg = (e) =>{
+        props.onRemoveImg(e)
+    }
+
     return (
         <>
             <InputLabel htmlFor='label'>{label}</InputLabel>
-            <div className={`input-field-upload ${error && "error-red-border"}`}>
+            <div className={`input-field-upload ${error && "error-red-border"} ${preview ? 'uploded' : ''}`}>
                 <div {...getRootProps()} className="upload-lable">
                     {!preview ? (
                         <div>
@@ -31,7 +36,10 @@ const CustomDropzoneInput = ({ field, form: { touched, errors }, ...props }) => 
                                     <Page pageNumber={1} style={{ height: '200px' }} />
                                 </Document>
                             ) : (
-                                <img src={preview} alt="Preview" />
+                                <>
+                                    <img src={preview} alt="Preview" />
+                                    <div className='close-icon' onClick={(e)=> handleRemoveImg(e)}><IoMdClose /></div>
+                                </>
                             )}
                         </div>
                     )}

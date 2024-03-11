@@ -50,11 +50,11 @@ const ConfirmDialog: React.FC<IConfirmDialogProps> = ({
                 <Typography variant="h4" className="fw-500 mb-1 mr-8">
                     {value}
                 </Typography>
-                <Button variant="contained" color="primary" onClick={handleSuccess} title="Confirm" className='btn'>
-                    Confirm
-                </Button>
                 <Button variant="outlined" color="primary" onClick={handleDialogClose} title="Cancel" className='outlinedBtn'>
                     Cancel
+                </Button>
+                <Button variant="contained" color="primary" onClick={handleSuccess} title="Confirm" className='outlinedBtn'>
+                    Confirm
                 </Button>
             </DialogActions>
         </Dialog>

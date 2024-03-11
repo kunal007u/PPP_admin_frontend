@@ -1,27 +1,17 @@
 import { Chip } from '@mui/material';
-import { RequestStatus } from '../enums/status';
+import { OrderStatus } from '../enums/status';
 
-export const renderRequestStatus = (statusId: string) => {
+export const renderOrderStatus = (status: string) => {
   let color, className, statusName: string;
-  switch (statusId) {
-    case RequestStatus.Pending:
-      color = 'secondary';
-      statusName = 'Pending';
+  switch (status) {
+    case OrderStatus.Success:
+      color = 'success';
+      statusName = 'Success';
       className = 'letter-space-1';
       break;
-    case RequestStatus.Accepted:
-      color = 'success';
-      statusName = 'Accepted';
-      className = "letter-space-1";
-      break;
-    case RequestStatus.Rejected:
-      color = 'error';
-      statusName = 'Rejected';
-      className = "letter-space-1";
-      break;
-    case RequestStatus.Completed:
-      color = 'info';
-      statusName = 'Completed';
+    case OrderStatus.Pending:
+      color = 'warning';
+      statusName = 'Pending';
       className = "letter-space-1";
       break;
   }

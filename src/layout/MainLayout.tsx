@@ -8,12 +8,14 @@ interface IMainLayoutProps {
 
 const MainLayout: React.FC<IMainLayoutProps> = ({ children }) => {
     return (
-        <div className="container">
+        <div className="main-layout">
             <Sidebar />
-            <Header />
-            <main className='main-section'>
-                {children}
-            </main>
+            <div className='right-side-component'>
+                <Header />
+                <main className='main-section mt-4'>
+                    {children}
+                </main>
+            </div>
         </div >
     );
 };

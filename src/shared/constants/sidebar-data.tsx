@@ -1,3 +1,4 @@
+import images from "../../assets/images";
 import { Routing } from "../../routes/routing";
 import { Modules } from "../enums/modules";
 
@@ -15,55 +16,61 @@ export const sidebarRoutes: ISidebarData[] = [
     module: Modules.Dashboard,
     route: Routing.Dashboard,
     name: "Dashboard",
-    icon: "Dashboard",
+    icon: images?.IcDashboard,
   },
   {
     module: Modules.Employee,
     route: Routing.Employee,
     name: "Employee",
-    icon: "Employee",
+    icon: images?.IcEmployee,
   },
   {
     module: Modules.Orders,
     route: Routing.Orders,
     name: "Orders",
-    icon: "Orders",
+    icon: images?.IcOrder,
   },
   {
     module: Modules.Shop,
     route: Routing.Shop,
     name: "Shop",
-    icon: "Shop",
+    icon: images?.IcShop,
   },
   {
     module: Modules.Route,
     route: Routing.Route,
     name: "Route",
-    icon: "Route",
+    icon: images?.IcRoute,
   },
   {
     module: Modules.Product,
     route: Routing.Product,
     name: "Product",
-    icon: "Product",
+    icon: images?.IcProduct,
   },
   {
     module: Modules.Company,
     route: Routing.Company,
     name: "Company",
-    icon: "Company",
+    icon: images?.IcCompany,
   },
   {
     module: Modules.SubCategory,
     route: Routing.SubCategory,
     name: "Sub Category",
-    icon: "SubCategory",
+    icon: images?.IcSubCatagory,
   },
   {
     module: Modules.Category,
     route: Routing.Category,
     name: "Category",
-    icon: "Category",
+    icon: images?.IcCatagory,
+  },
+  {
+    module: Modules.Designation,
+    route: Routing.Designation,
+    name: "Designation",
+    icon: images?.IcDesignation,
   },
 ];
 

@@ -12,7 +12,7 @@ import { FormikInput } from '../../shared/formik-fields';
 import { ILoginRequestModel, ILoginResponseModel } from '../../models/account';
 import accountService from '../../services/account-service';
 import { Routing } from '../../routes/routing';
-import { ForgotPasswordValidationSchema, LoginValidationSchema } from '../../validation/account';
+import { LoginValidationSchema } from '../../validation/account';
 
 const Login: React.FC = () => {
     const dispatch = useDispatch();
@@ -21,8 +21,8 @@ const Login: React.FC = () => {
     const [showPassword, setShowPassword] = React.useState(false);
 
     const initialState: ILoginRequestModel = {
-        phone: '8200170255',
-        password: 'admin@1234',
+        phone: '',
+        password: '',
     };
 
     const handleShowPassword = React.useCallback((show: boolean) => {
@@ -36,13 +36,8 @@ const Login: React.FC = () => {
     );
 
     const handleSubmit = async (values: ILoginRequestModel) => {
-        const value = {
-            phone: `+91${values?.phone}`,
-            password: values?.password,
-        }
-        console.log("🚀 ~ handleSubmit ~ value:", value)
         await accountService
-            .login(value)
+            .login(values)
             .then((response) => {
                 const responseData: ILoginResponseModel = response?.data?.data;
                 if (response?.data?.status) {
@@ -69,8 +64,7 @@ const Login: React.FC = () => {
             .readPermission()
             .then((response) => {
                 if (response?.data?.status) {
-                    console.log("🚀 ~ .then ~ response?.data?.data:", response?.data?.data)
-                    // dispatch(updatePermission(response?.data?.data));
+                    dispatch(updatePermission(response?.data?.data));
                 }
             })
             .catch((error: Error) => toast.error(error?.message));
@@ -82,7 +76,7 @@ const Login: React.FC = () => {
                 <Formik
                     initialValues={initialState}
                     onSubmit={handleSubmit}
-                    validationSchema={ForgotPasswordValidationSchema}
+                    validationSchema={LoginValidationSchema}
                     validateOnBlur={false}
                     validateOnChange={true}
                     enableReinitialize={true}
@@ -106,7 +100,7 @@ const Login: React.FC = () => {
                                                 placeholder="1234567890"
                                                 maxLength={10}
                                                 component={FormikInput}
-                                                />
+                                            />
                                         </Grid>
                                         <Grid item xs={12}>
                                             <label className='mb-1 text-[#165496]'>Password</label>
@@ -127,7 +121,7 @@ const Login: React.FC = () => {
                                         </Grid>
                                     </Grid>
                                     <div className="text-right text-slate-500 underline mt-4">
-                                        <p className='text-sm'><span className='cursor-pointer' onClick={()=> navigate(Routing.ForgotPassword)}>Forgot Password?</span></p>
+                                        <p className='text-sm'><span className='cursor-pointer' onClick={() => navigate(Routing.ForgotPassword)}>Forgot Password?</span></p>
                                     </div>
                                     <Button
                                         variant="contained"
