@@ -26,10 +26,10 @@ export interface IProductModel extends IBaseCreateRequest, IBaseUpdateRequest {
     id?: number;
     product_name?: string;
     description?: string;
-    price?: string;
+    price?: any;
     is_active?: boolean;
     company?: ICompanyModel | number;
     company_name?: string;
     category?: number;
-    subCategory: number;
+    sub_category: number;
 }

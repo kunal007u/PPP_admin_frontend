@@ -1,16 +1,17 @@
+import { Button, DialogActions, DialogContent, Grid } from '@mui/material';
+import { ErrorMessage, Field, FieldArray, Formik } from 'formik';
 import React from 'react';
 import { toast } from 'react-toastify';
-import { Field, Formik } from 'formik';
-import { Button, DialogActions, DialogContent, Grid } from '@mui/material';
-import { FormikInput, FormikSelect } from '../../shared/formik-fields';
-import { IProductModel, ICompanyModel, ICategoryModel, ISubCategoryModel } from '../../models/category';
-import productService from '../../services/product-service';
-import companyService from '../../services/company-service';
-import { ProductValidationSchema } from '../../validation/category';
-import { generatePayload } from '../../utils/commonFunctions';
+import { ICategoryModel, ICompanyModel, IProductModel, ISubCategoryModel } from '../../models/category';
 import categoryService from '../../services/category-service';
-import _ from 'lodash';
+import companyService from '../../services/company-service';
+import productService from '../../services/product-service';
 import sub_categoryService from '../../services/sub_category-service';
+import { FormikInput, FormikSelect } from '../../shared/formik-fields';
+import { generatePayload } from '../../utils/commonFunctions';
+import { ProductValidationSchema } from '../../validation/category';
+import { MdDeleteForever } from 'react-icons/md';
+import { FaPlusCircle } from 'react-icons/fa';
 
 interface ProductFormProps {
     product: IProductModel;
@@ -22,15 +23,18 @@ const ProductForm: React.FC<ProductFormProps> = ({ product, onProductAdd, handle
     const [companies, setCompanies] = React.useState([]);
     const [category, setCategories] = React.useState<any>([])
     const [subCategory, setSubCategories] = React.useState<any>([])
+    const [categoryId, setCategoryId] = React.useState<any>(0)
 
     const initialState: IProductModel = {
         id: null,
         product_name: '',
         description: '',
-        price: '',
+        price: [{
+            price : '',
+        }],
         company: 0,
         category: 0,
-        subCategory: 0
+        sub_category: 0,
     };
 
     const getData = () => product || initialState;
@@ -70,7 +74,7 @@ const ProductForm: React.FC<ProductFormProps> = ({ product, onProductAdd, handle
 
     const getCategories = async () => {
         await categoryService
-            .getAllCategories(null, null, false) 
+            .getAllCategories(null, null, false)
             .then((response) => {
                 const { status } = response?.data;
                 if (status) {
@@ -90,11 +94,11 @@ const ProductForm: React.FC<ProductFormProps> = ({ product, onProductAdd, handle
         return () => {
             setSubCategories([]);
         };
-    }, []);
+    }, [categoryId]);
 
     const getSubCategories = async () => {
         await sub_categoryService
-            .getAllSubCategories(null, null, false) 
+            .getAllSubCategories(null, null, false, "category", categoryId)
             .then((response) => {
                 const { status } = response?.data;
                 if (status) {
@@ -141,14 +145,13 @@ const ProductForm: React.FC<ProductFormProps> = ({ product, onProductAdd, handle
         <Formik
             initialValues={getData()}
             onSubmit={handleSubmit}
-            validationSchema={ProductValidationSchema}
+            // validationSchema={ProductValidationSchema}
             enableReinitialize={true}
             validateOnBlur={false}
             validateOnChange={true}
         >
             {(props) => {
                 const { values, setFieldValue, handleSubmit } = props;
-                console.log("🚀 ~ values:", values)
                 return (
                     <form onSubmit={handleSubmit} noValidate>
                         <DialogContent>
@@ -164,7 +167,10 @@ const ProductForm: React.FC<ProductFormProps> = ({ product, onProductAdd, handle
                                             title: category?.category_name,
                                             value: category?.id,
                                         }))}
-                                        onChange={(event) => setFieldValue('category', event.target?.value)}
+                                        onChange={(event) => {
+                                            setFieldValue('category', event.target?.value)
+                                            setCategoryId(event.target?.value)
+                                        }}
                                         component={FormikSelect}
                                     />
                                 </Grid>
@@ -173,14 +179,14 @@ const ProductForm: React.FC<ProductFormProps> = ({ product, onProductAdd, handle
                                     <Field
                                         placeholder="Select sub-category"
                                         name="subCategory"
-                                        value={values?.subCategory}
+                                        value={values?.sub_category}
                                         defaultOption
                                         options={subCategory?.map((subCategory: ISubCategoryModel) => ({
                                             title: subCategory?.sub_category_name,
                                             value: subCategory?.id,
                                         }))}
-                                        disable={values?.category === 0}
-                                        onChange={(event) => setFieldValue('subCategory', event.target?.value)}
+                                        disabled={values?.category <= 0}
+                                        onChange={(event) => setFieldValue('sub_category', event.target?.value)}
                                         component={FormikSelect}
                                     />
                                 </Grid>
@@ -199,7 +205,7 @@ const ProductForm: React.FC<ProductFormProps> = ({ product, onProductAdd, handle
                                         component={FormikSelect}
                                     />
                                 </Grid>
-                          
+
                                 <Grid item xs={12}>
                                     <label>Name</label>
                                     <Field
@@ -220,7 +226,7 @@ const ProductForm: React.FC<ProductFormProps> = ({ product, onProductAdd, handle
                                         component={FormikInput}
                                     />
                                 </Grid>
-                                <Grid item xs={12}>
+                                {/* <Grid item xs={12}>
                                     <label>Price</label>
                                     <Field
                                         placeholder="Price"
@@ -229,8 +235,58 @@ const ProductForm: React.FC<ProductFormProps> = ({ product, onProductAdd, handle
                                         onChange={(event) => setFieldValue("price", event.target?.value)}
                                         component={FormikInput}
                                     />
+                                </Grid> */}
+                                <Grid item xs={12}>
+                                    <div className='text-xl font-bold mb-3'>Shop Targets</div>
+                                    <FieldArray
+                                        name="price"
+                                        render={(arrayHelpers) => {
+                                            console.log("arrayHelpers:", arrayHelpers)
+                                          
+                                            return (
+                                            <>
+                                                {values?.price?.map((target, index) => {
+                                                    return <Grid container spacing={3} key={index} className='mb-3 items-end'>
+                                                        <Grid item xs={5}>
+                                                            <label>Price</label>
+                                                            <Field
+                                                                name={`price.${index}.price`}
+                                                                placeholder="Price"
+                                                                value={values?.price[index]?.price}
+                                                                onChange={(event) => setFieldValue(`price.${index}.price`, event.target?.value)}
+                                                                component={FormikInput}
+                                                            />
+                                                            <ErrorMessage name={`price.${index}.price`} component="p" className="error-message" />
+                                                        </Grid>
+                                                      
+                                                        <Grid item xs={3} className='flex gap-3'>
+                                                            {index > 0 && (
+                                                                <button
+                                                                    type="button"
+                                                                    className='flex items-center gap-2 bg-[#ed008c] p-3 rounded-lg text-white'
+                                                                    onClick={() => arrayHelpers.remove(index)}
+                                                                >
+                                                                    <MdDeleteForever className='text-xl' />
+                                                                </button>
+                                                            )}
+                                                            {values?.price?.length === (index + 1) && (
+                                                                <Button
+                                                                    variant="contained"
+                                                                    color="secondary"
+                                                                    type="button"
+                                                                    className='outlinedBtn'
+                                                                    onClick={() => arrayHelpers.push({ price: '' })}
+                                                                >
+                                                                    <FaPlusCircle className='text-white mr-2' /> Add More
+                                                                </Button>
+                                                            )}
+                                                        </Grid>
+                                                    </Grid>
+                                                })}
+                                            </>
+                                        )}}
+                                    />
                                 </Grid>
-
                             </Grid>
                         </DialogContent>
                         <DialogActions>

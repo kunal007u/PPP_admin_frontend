@@ -1,17 +1,18 @@
-import { Box, Button, Grid, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, TableSortLabel } from '@mui/material';
+import { Box, Button, Grid, IconButton, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, TableSortLabel } from '@mui/material';
 import { Field, Formik } from 'formik';
-import React from 'react'
-import { FormikInput } from '../../shared/formik-fields';
-import { IColumn, Pagination } from '../../models/base-type';
-import { Digits } from '../../shared/enums/digits';
-import { ORDER_BY_ASC, PAGINATION } from '../../shared/constants/pagination';
-import { toast } from 'react-toastify';
 import { debounce } from 'lodash';
-import { TableRowsLoader, handlePageDetailChange } from '../../utils/commonFunctions';
-import { PageActions } from '../../shared/enums/table-page-actions';
-import TableFooter from '../../shared/components/TableFooter';
-import designationService from '../../services/designation-service';
+import React from 'react';
+import { toast } from 'react-toastify';
+import { IColumn, Pagination } from '../../models/base-type';
 import { IDesignationModel } from '../../models/designation';
+import designationService from '../../services/designation-service';
+import TableFooter from '../../shared/components/TableFooter';
+import { ORDER_BY_ASC, PAGINATION } from '../../shared/constants/pagination';
+import { Digits } from '../../shared/enums/digits';
+import { PageActions } from '../../shared/enums/table-page-actions';
+import { FormikInput } from '../../shared/formik-fields';
+import { TableRowsLoader, handlePageDetailChange } from '../../utils/commonFunctions';
+import { AiOutlineDelete, AiOutlineEdit } from 'react-icons/ai';
 
 interface IDesignationFilter {
   search: string;
@@ -42,6 +43,11 @@ const Designation: React.FC = () => {
       {
         name: 'Description',
         data: 'description',
+      },
+      {
+        name: 'Action',
+        data: 'action',
+        className: 'text-center',
       },
     ],
     [],
@@ -91,6 +97,14 @@ const Designation: React.FC = () => {
       debouncedResults.cancel();
     };
   });
+
+  const handleEditClick = (designation: IDesignationModel) => {
+    console.log(designation);
+  }   
+
+  const handleDeleteClick = (id: string) => {
+    console.log(id);
+  }
 
   return (
     <section>
@@ -215,6 +229,26 @@ const Designation: React.FC = () => {
                     <TableCell>{!pageRef.current ? index + 1 : index + 1 + ((pageRef.current.page - 1) * pageRef.current.limit)}</TableCell>
                     <TableCell className='capitalize'>{designation?.designation_name ?? ''}</TableCell>
                     <TableCell className='capitalize'>{designation?.description ?? ''}</TableCell>
+                    <TableCell className="text-center w-[230px]">
+
+                      <IconButton
+                        size="medium"
+                        edge="start"
+                        disableFocusRipple
+                        onClick={() => handleEditClick(designation)}
+                      >
+                        <AiOutlineEdit color="#209563" />
+                      </IconButton>
+                      <IconButton
+                        size="medium"
+                        edge="start"
+                        disableFocusRipple
+                        onClick={() => handleDeleteClick(String(designation?.id))}
+                      >
+                        <AiOutlineDelete color="#c34a41" />
+                      </IconButton>
+                 
+                    </TableCell>
                   </TableRow>
                 ))
               ) : (
