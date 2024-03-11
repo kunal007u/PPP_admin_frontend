@@ -16,39 +16,39 @@ interface CompanyFormProps {
 }
 
 const CompanyForm: React.FC<CompanyFormProps> = ({ company, onCompanyAdd, handleDialogClose }) => {
-    const [subCategories, setSubCategories] = React.useState([]);
+    // const [subCategories, setSubCategories] = React.useState([]);
 
     const initialState: ICompanyModel = {
         id: null,
         company_name: '',
-        sub_category: 0,
+        // sub_category: 0,
     };
 
     const getData = () => company || initialState;
 
-    React.useEffect(() => {
-        (async function fetchSubCategories() {
-            getSubCategories();
-        })();
-        return () => {
-            setSubCategories([])
-        }
-    }, []);
+    // React.useEffect(() => {
+    //     (async function fetchSubCategories() {
+    //         getSubCategories();
+    //     })();
+    //     return () => {
+    //         setSubCategories([])
+    //     }
+    // }, []);
 
-    const getSubCategories = async () => {
-        await sub_categoryService
-            .getAllSubCategoriesForDD()
-            .then((response) => {
-                const { status } = response?.data;
-                if (status) {
-                    const responseData = response?.data?.data;
-                    setSubCategories(responseData);
-                } else {
-                    setSubCategories([]);
-                }
-            })
-            .catch((error: Error) => toast.error(error?.message));
-    };
+    // const getSubCategories = async () => {
+    //     await sub_categoryService
+    //         .getAllSubCategoriesForDD()
+    //         .then((response) => {
+    //             const { status } = response?.data;
+    //             if (status) {
+    //                 const responseData = response?.data?.data;
+    //                 setSubCategories(responseData);
+    //             } else {
+    //                 setSubCategories([]);
+    //             }
+    //         })
+    //         .catch((error: Error) => toast.error(error?.message));
+    // };
 
     const handleSubmit = async (value: ICompanyModel) => {
         const updatePayload = generatePayload(company, value);
@@ -104,7 +104,7 @@ const CompanyForm: React.FC<CompanyFormProps> = ({ company, onCompanyAdd, handle
                                         component={FormikInput}
                                     />
                                 </Grid>
-                                <Grid item xs={12}>
+                                {/* <Grid item xs={12}>
                                     <label>Select Sub Category</label>
                                     <Field
                                         placeholder="Select Sub Category"
@@ -118,7 +118,7 @@ const CompanyForm: React.FC<CompanyFormProps> = ({ company, onCompanyAdd, handle
                                         onChange={(event) => setFieldValue('sub_category', event.target?.value)}
                                         component={FormikSelect}
                                     />
-                                </Grid>
+                                </Grid> */}
                             </Grid>
                         </DialogContent>
                         <DialogActions>

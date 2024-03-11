@@ -16,7 +16,7 @@ export const SubCategoryValidationSchema = () => {
 export const CompanyValidationSchema = () => {
     return Yup.object().shape({
         company_name: Yup.string().required('Name is required!'),
-        sub_category: Yup.number().nullable().required('Sub Category is required!').moreThan(0, 'Sub Category is required!'),
+        // sub_category: Yup.number().nullable().required('Sub Category is required!').moreThan(0, 'Sub Category is required!'),
     });
 };
 

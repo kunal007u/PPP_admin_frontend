@@ -57,10 +57,10 @@ const Company: React.FC = () => {
                 name: 'Company',
                 data: 'companyName',
             },
-            {
-                name: 'Sub Category',
-                data: 'subCategoryName',
-            },
+            // {
+            //     name: 'Sub Category',
+            //     data: 'subCategoryName',
+            // },
             {
                 name: 'Action',
                 data: 'action',
@@ -160,7 +160,8 @@ const Company: React.FC = () => {
         handleConfirmDialogOpenForDelete();
     };
 
-    const handleDeleteConfirm = () => {
+    const handleDeleteConfirm = () => 
+    {
         handleCompanyDelete(companyId);
         setCompanyId(null);
         handleConfirmDialogCloseForDelete();
@@ -317,7 +318,6 @@ const Company: React.FC = () => {
                                     <TableRow key={index} className="table-row" >
                                         <TableCell>{!pageRef.current ? index + 1 : index + 1 + ((pageRef.current.page - 1) * pageRef.current.limit)}</TableCell>
                                         <TableCell className='capitalize'>{company?.company_name ?? ''}</TableCell>
-                                        <TableCell className='capitalize'>{company?.sub_category_name ?? ''}</TableCell>
                                         <TableCell className="text-center w-[230px]">
                                             <Switch
                                                 className='mr-2'
