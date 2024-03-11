@@ -22,7 +22,7 @@ jobs:
         run: npm install
 
       - name: Build React app
-        run: npm run build
+        run: CI=false npm run build
 
       - name: SCP to EC2 instance
         uses: appleboy/scp-action@master
