@@ -7,8 +7,8 @@ import { ICategoryModel } from '../models/category';
 
 const endPointBaseURL = `sub_category`;
 
-const getAllSubCategories = async (search: string, pagination: Pagination,isPaginate?:boolean): Promise<AxiosResponse<ApiResponseModel<SearchResult<ICategoryModel>>>> =>
-    httpService.get<ApiResponseModel<SearchResult<ICategoryModel>>>(`${endPointBaseURL}/?search=${search ? search : ''}&limit=${pagination?.limit ? pagination?.limit : 10}&page=${pagination?.page ? pagination?.page : 1}&pagination=${isPaginate ? 'true' : 'false'}`);
+const getAllSubCategories = async (search: string, pagination: Pagination, NoPaginatation?: boolean, filter?: string, category?: number): Promise<AxiosResponse<ApiResponseModel<SearchResult<ICategoryModel>>>> =>
+    httpService.get<ApiResponseModel<SearchResult<ICategoryModel>>>(`${endPointBaseURL}/?search=${search ? search : ''}&limit=${pagination?.limit ? pagination?.limit : 10}&page=${pagination?.page ? pagination?.page : 1}&pagination=${NoPaginatation ?? 'false'}&filter=${filter ? filter : ''}&category=${category ? category : ''}`);
 
 const getAllSubCategoriesForDD = async (): Promise<AxiosResponse<ApiResponseModel<Array<ICategoryModel>>>> =>
     httpService.get<ApiResponseModel<Array<ICategoryModel>>>(`${endPointBaseURL}/?pagination=false`);

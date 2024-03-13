@@ -1,7 +1,7 @@
 import { Box, Button, Grid, IconButton, Switch, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, TableSortLabel } from '@mui/material';
 import { Field, Formik } from 'formik';
 import React from 'react'
-import { FormikInput } from '../../shared/formik-fields';
+import { FormikInput, FormikSelect } from '../../shared/formik-fields';
 import { IColumn, Pagination } from '../../models/base-type';
 import { Digits } from '../../shared/enums/digits';
 import { ORDER_BY_ASC, PAGINATION } from '../../shared/constants/pagination';
@@ -14,12 +14,18 @@ import DialogForm from '../../shared/components/DialogForm';
 import ConfirmDialog from '../../shared/components/ConfirmDialog';
 import messages from '../../shared/constants/messages';
 import { AiOutlineDelete, AiOutlineEdit } from 'react-icons/ai'
-import { IProductModel } from '../../models/category';
+import { ICategoryModel, ICompanyModel, IProductModel } from '../../models/category';
 import productService from '../../services/product-service';
 import ProductForm from './ProductForm';
+import companyService from '../../services/company-service';
+import categoryService from '../../services/category-service';
+import sub_categoryService from '../../services/sub_category-service';
 
 interface IProductFilter {
     search: string;
+    company: number;
+    category: number;
+    subCategory: number;
 }
 
 const Product: React.FC = () => {
@@ -35,6 +41,11 @@ const Product: React.FC = () => {
     const [openConfirmDialog, setOpenConfirmDialog] = React.useState(false);
     const [openConfirmDialogDelete, setOpenConfirmDialogDelete] = React.useState(false);
     const [loader, setLoader] = React.useState(false);
+    const [companies, setCompanies] = React.useState([]);
+    const [category, setCategories] = React.useState<any>([]);
+    const [subCategories, setSubCategories] = React.useState<any>([]);
+    const [selectedIds, setSelectedIds] = React.useState({ companyId: null, categoryId: null, subCategoryId: null });
+    const [seletctedFilter, setFilter] = React.useState<any>("");
 
     const handleDialogOpen = () => setOpenDialog(true);
     const handleDialogClose = () => setOpenDialog(false);
@@ -43,8 +54,12 @@ const Product: React.FC = () => {
     const handleConfirmDialogOpenForDelete = () => setOpenConfirmDialogDelete(true);
     const handleConfirmDialogCloseForDelete = () => setOpenConfirmDialogDelete(false);
 
+
     const initialState: IProductFilter = {
         search: '',
+        company: 0,
+        category: 0,
+        subCategory: 0,
     };
 
     const columns: Array<IColumn> = React.useMemo(
@@ -85,14 +100,42 @@ const Product: React.FC = () => {
         return () => {
             setProducts([]);
         };
+    }, [selectedIds]);
+
+    React.useEffect(() => {
+        (async function fetchCompanies() {
+            getCompanies();
+        })();
+        return () => {
+            setCompanies([])
+        }
     }, []);
+
+    const getCompanies = async () => {
+        await companyService
+            .getAllCompaniesForDD()
+            .then((response) => {
+                const { status } = response?.data;
+                if (status) {
+                    const responseData = response?.data?.data;
+                    setCompanies(responseData);
+                } else {
+                    setCompanies([]);
+                }
+            })
+            .catch((error: Error) => toast.error(error?.message));
+    };
 
     const getProducts = async (filter: IProductFilter) => {
         setLoader(true);
         await productService
             .getAllProducts(
                 filter?.search ? filter?.search : '',
-                pageRef.current ? pageRef.current : null
+                pageRef.current ? pageRef.current : null,
+                selectedIds?.categoryId ? selectedIds?.categoryId : null,
+                selectedIds?.subCategoryId ? selectedIds?.subCategoryId : null,
+                selectedIds?.companyId ? selectedIds?.companyId : null,
+                seletctedFilter ? seletctedFilter : null
             )
             .then((response) => {
                 const { status } = response?.data;
@@ -115,6 +158,54 @@ const Product: React.FC = () => {
                     setProducts(customResponse);
                 } else {
                     setProducts([]);
+                }
+            })
+            .catch((error: Error) => toast.error(error?.message));
+    };
+
+    React.useEffect(() => {
+        (async function fetchCategories() {
+            getCategories();
+        })();
+        return () => {
+            setCategories([]);
+        };
+    }, []);
+
+    const getCategories = async () => {
+        await categoryService
+            .getAllCategories(null, null, false)
+            .then((response) => {
+                const { status } = response?.data;
+                if (status) {
+                    const responseData = response?.data?.data;
+                    setCategories(responseData);
+                } else {
+                    setCategories([]);
+                }
+            })
+            .catch((error: Error) => toast.error(error?.message));
+    };
+
+    React.useEffect(() => {
+        (async function fetchCategories() {
+            getSubCategories();
+        })();
+        return () => {
+            setSubCategories([]);
+        };
+    }, []);
+
+    const getSubCategories = async () => {
+        await sub_categoryService
+            .getAllSubCategories(null, null, false, "category")
+            .then((response) => {
+                const { status } = response?.data;
+                if (status) {
+                    const responseData = response?.data?.data;
+                    setSubCategories(responseData);
+                } else {
+                    setSubCategories([]);
                 }
             })
             .catch((error: Error) => toast.error(error?.message));
@@ -230,7 +321,7 @@ const Product: React.FC = () => {
                         return (
                             <form onSubmit={handleSubmit} noValidate>
                                 <Grid container spacing={2} className="mb-4" >
-                                    <Grid item lg={3} md={5} sm={5} xs={12}>
+                                    <Grid item lg={3} md={5} sm={5} xs={2}>
                                         <Field
                                             placeholder="Search by Name"
                                             name="search"
@@ -249,6 +340,73 @@ const Product: React.FC = () => {
                                             component={FormikInput}
                                         />
                                     </Grid>
+
+                                    <Grid item xs={2}>
+                                        <Field
+                                            placeholder="Select Category"
+                                            name="category"
+                                            value={values?.category}
+                                            defaultOption
+                                            options={category?.map((category: ICategoryModel) => ({
+                                                title: category?.category_name,
+                                                value: category?.id,
+                                            }))}
+                                            onChange={(event) => {
+                                                setFieldValue('category', event.target?.value)
+                                                setSelectedIds({ ...selectedIds, categoryId: event.target?.value })
+                                                if (seletctedFilter) {
+                                                    setFilter("")
+                                                }
+                                                setFilter("sub_category__category")
+                                            }}
+                                            component={FormikSelect}
+                                        />
+                                    </Grid>
+
+                                    <Grid item xs={2}>
+                                        <Field
+                                            placeholder="Select Sub Category"
+                                            name="subCategory"
+                                            value={values?.subCategory}
+                                            defaultOption
+                                            options={subCategories?.map((subCategory: any) => ({
+                                                title: subCategory?.sub_category_name,
+                                                value: subCategory?.id,
+                                            }))}
+                                            onChange={(event) => {
+                                                setFieldValue('subCategory', event.target?.value)
+                                                setSelectedIds({ ...selectedIds, subCategoryId: event.target?.value })
+                                                if (seletctedFilter) {
+                                                    setFilter("")
+                                                }
+                                                setFilter("sub_category")
+                                            }}
+                                            component={FormikSelect}
+                                        />
+                                    </Grid>
+
+                                    <Grid item xs={2}>
+                                        <Field
+                                            placeholder="Select Company"
+                                            name="company"
+                                            value={values?.company}
+                                            defaultOption
+                                            options={companies?.map((company: ICompanyModel) => ({
+                                                title: company?.company_name,
+                                                value: company?.id,
+                                            }))}
+                                            onChange={(event) => {
+                                                setFieldValue('company', event.target?.value)
+                                                setSelectedIds({ ...selectedIds, companyId: event.target?.value })
+                                                if (seletctedFilter) {
+                                                    setFilter("")
+                                                }
+                                                setFilter("company")
+                                            }}
+                                            component={FormikSelect}
+                                        />
+                                    </Grid>
+
                                     <Grid item sm='auto' xs={12} className="inner-form">
                                         <Grid container spacing={3}>
                                             <Grid item>

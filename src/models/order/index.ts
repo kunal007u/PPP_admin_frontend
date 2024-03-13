@@ -6,6 +6,7 @@ import { IShopModel } from "../route";
 export interface IOrderModel extends IBaseCreateRequest, IBaseUpdateRequest {
     id: number,
     order_products: IOrderProductModel[];
+    bill_no :  string|number,
     amount: string,
     status: string,
     salesman: IEmployeesModel,

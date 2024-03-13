@@ -84,7 +84,8 @@ const SubCategory: React.FC = () => {
         await sub_categoryService
             .getAllSubCategories(
                 filter?.search ? filter?.search : '',
-                pageRef.current ? pageRef.current : null
+                pageRef.current ? pageRef.current : null,
+                true
             )
             .then((response) => {
                 const { status } = response?.data;

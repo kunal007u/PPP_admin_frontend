@@ -147,6 +147,36 @@ const ShopForm: React.FC<ShopFormProps> = ({ shop, onShopAdd, handleDialogClose 
                     <form onSubmit={handleSubmit} noValidate>
                         <DialogContent>
                             <Grid container spacing={3}>
+                            <Grid item xs={6}>
+                                    <label>Select Route</label>
+                                    <Field
+                                        placeholder="Select Route"
+                                        name="route"
+                                        value={values?.route}
+                                        defaultOption
+                                        options={routes?.map((route: IRouteModel) => ({
+                                            title: route?.route_name,
+                                            value: route?.id,
+                                        }))}
+                                        onChange={(event) => setFieldValue('route', event.target?.value)}
+                                        component={FormikSelect}
+                                    />
+                                </Grid>
+                                <Grid item xs={6}>
+                                    <label>Select SalesMan</label>
+                                    <Field
+                                        placeholder="Select SalesMan"
+                                        name="salesman"
+                                        value={values?.salesman}
+                                        defaultOption
+                                        options={salesmans?.map((salesman: IEmployeesModel) => ({
+                                            title: salesman?.name,
+                                            value: salesman?.id,
+                                        }))}
+                                        onChange={(event) => setFieldValue("salesman", event.target?.value)}
+                                        component={FormikSelect}
+                                    />
+                                </Grid>
                                 <Grid item xs={4}>
                                     <label>Shop Name</label>
                                     <Field
@@ -213,36 +243,7 @@ const ShopForm: React.FC<ShopFormProps> = ({ shop, onShopAdd, handleDialogClose 
                                         />
                                     </Grid>
                                 </Grid>
-                                <Grid item xs={6}>
-                                    <label>Select Route</label>
-                                    <Field
-                                        placeholder="Select Route"
-                                        name="route"
-                                        value={values?.route}
-                                        defaultOption
-                                        options={routes?.map((route: IRouteModel) => ({
-                                            title: route?.route_name,
-                                            value: route?.id,
-                                        }))}
-                                        onChange={(event) => setFieldValue('route', event.target?.value)}
-                                        component={FormikSelect}
-                                    />
-                                </Grid>
-                                <Grid item xs={6}>
-                                    <label>Select SalesMan</label>
-                                    <Field
-                                        placeholder="Select SalesMan"
-                                        name="salesman"
-                                        value={values?.salesman}
-                                        defaultOption
-                                        options={salesmans?.map((salesman: IEmployeesModel) => ({
-                                            title: salesman?.name,
-                                            value: salesman?.id,
-                                        }))}
-                                        onChange={(event) => setFieldValue("salesman", event.target?.value)}
-                                        component={FormikSelect}
-                                    />
-                                </Grid>
+                             
                                 <Grid item xs={12}>
                                     <div className='text-xl font-bold mb-3'>Shop Targets</div>
                                     <FieldArray

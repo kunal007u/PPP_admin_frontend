@@ -7,8 +7,8 @@ import { IProductModel } from '../models/category';
 
 const endPointBaseURL = `product`;
 
-const getAllProducts = async (search: string, pagination: Pagination): Promise<AxiosResponse<ApiResponseModel<SearchResult<IProductModel>>>> =>
-    httpService.get<ApiResponseModel<SearchResult<IProductModel>>>(`${endPointBaseURL}/?search=${search ? search : ''}&limit=${pagination?.limit ? pagination?.limit : 10}&page=${pagination?.page ? pagination?.page : 1}`);
+const getAllProducts = async (search: string, pagination: Pagination, category: number, sub_category: number, company: number,filter:string): Promise<AxiosResponse<ApiResponseModel<SearchResult<IProductModel>>>> =>
+    httpService.get<ApiResponseModel<SearchResult<IProductModel>>>(`${endPointBaseURL}/?search=${search ? search : ''}&limit=${pagination?.limit ? pagination?.limit : 10}&page=${pagination?.page ? pagination?.page : 1} &category=${category}&sub_category=${sub_category}&company=${company ? company : '' }&filter=${filter}`);
 
 const getProductById = async (id: number): Promise<AxiosResponse<ApiResponseModel<IProductModel>>> =>
     httpService.get<ApiResponseModel<IProductModel>>(`${endPointBaseURL}/${id}/`);

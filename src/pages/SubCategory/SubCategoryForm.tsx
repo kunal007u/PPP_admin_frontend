@@ -95,16 +95,6 @@ const SubCategoryForm: React.FC<SubCategoryFormProps> = ({ subCategory, onSubCat
                         <DialogContent>
                             <Grid container spacing={3}>
                                 <Grid item xs={12}>
-                                    <label>Name</label>
-                                    <Field
-                                        placeholder="Name"
-                                        name="sub_category_name"
-                                        value={values?.sub_category_name}
-                                        onChange={(event) => setFieldValue("sub_category_name", event.target?.value)}
-                                        component={FormikInput}
-                                    />
-                                </Grid>
-                                <Grid item xs={12}>
                                     <label>Select Category</label>
                                     <Field
                                         placeholder="Select Category"
@@ -119,6 +109,17 @@ const SubCategoryForm: React.FC<SubCategoryFormProps> = ({ subCategory, onSubCat
                                         component={FormikSelect}
                                     />
                                 </Grid>
+                                <Grid item xs={12}>
+                                    <label>Name</label>
+                                    <Field
+                                        placeholder="Name"
+                                        name="sub_category_name"
+                                        value={values?.sub_category_name}
+                                        onChange={(event) => setFieldValue("sub_category_name", event.target?.value)}
+                                        component={FormikInput}
+                                    />
+                                </Grid>
+
                             </Grid>
                         </DialogContent>
                         <DialogActions>
